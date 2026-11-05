@@ -1,8 +1,8 @@
 import { Logo } from "@/components/Logo";
 import Link from "next/link";
 import { Mail } from "lucide-react";
-import { WhatsAppIcon } from "@/components/BrandIcons";
-import { CONTACT_EMAIL, CONTACT_PHONES, waLink } from "@/lib/siteConfig";
+import { FacebookIcon, InstagramIcon, LinkedInIcon, WhatsAppIcon } from "@/components/BrandIcons";
+import { CONTACT_EMAIL, CONTACT_PHONES, SOCIAL_LINKS, waLink } from "@/lib/siteConfig";
 
 const SERVICE_LINKS = [
   { href: "/web-design-development", label: "Web Design & Dev" },
@@ -13,6 +13,8 @@ const SERVICE_LINKS = [
   { href: "/marketing", label: "Marketing" },
   { href: "/video-editing", label: "Video Editing" },
 ];
+
+const SOCIAL_ICONS = { LinkedIn: LinkedInIcon, Instagram: InstagramIcon, Facebook: FacebookIcon };
 
 const COMPANY_LINKS = [
   { href: "/about", label: "About" },
@@ -43,6 +45,23 @@ export default function Footer() {
             Websites, apps, AI automation, marketing, design and video: engineered end-to-end, founder-led from first
             call to launch.
           </p>
+          <div className="mt-1 flex gap-2">
+            {SOCIAL_LINKS.map((s) => {
+              const Icon = SOCIAL_ICONS[s.label as keyof typeof SOCIAL_ICONS];
+              return (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`Ftechworks on ${s.label}`}
+                  className="grid h-9 w-9 place-items-center rounded-full border border-line/20 text-muted transition-colors hover:border-brand hover:text-brand2"
+                >
+                  <Icon className="h-4 w-4" />
+                </a>
+              );
+            })}
+          </div>
         </div>
         <div className={col}>
           <div className={head}>Services</div>

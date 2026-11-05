@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/siteConfig";
+import { CONTACT_EMAIL, GOOGLE_MAPS_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL_LINKS } from "@/lib/siteConfig";
 
 // Root-level structured data: Organization + WebSite, linked via @id so
 // crawlers resolve them as one graph. Route-specific schema (Service,
@@ -28,10 +28,9 @@ export default function JsonLd() {
           addressCountry: "IN",
         },
         areaServed: "Worldwide",
-        sameAs: [
-          "https://www.linkedin.com/company/135145399/",
-          "https://www.instagram.com/_ftechworks_?igsh=MTg4dHBpMWphbDQ1dg==",
-        ],
+        // Google Business Profile, so Google ties the site and the Maps listing together.
+        hasMap: GOOGLE_MAPS_URL,
+        sameAs: [GOOGLE_MAPS_URL, ...SOCIAL_LINKS.map((s) => s.href)],
         makesOffer: [
           "Web Design & Development",
           "AI & Intelligent Systems",
