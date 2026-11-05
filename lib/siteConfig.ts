@@ -12,7 +12,7 @@ export const GOOGLE_MAPS_URL = "https://maps.google.com/?cid=1432607978316396423
 // Company social profiles, shown in the footer and listed in JSON-LD sameAs.
 export const SOCIAL_LINKS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/company/ftechworks/" },
-  { label: "Instagram", href: "https://www.instagram.com/p/DfWU7HnRLvY/" },
+  { label: "Instagram", href: "https://www.instagram.com/_ftechworks_/" },
   { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61596036399485" },
 ];
 // Every number takes WhatsApp; `wa` is the digits-only form wa.me and tel: links need.
