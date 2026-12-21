@@ -16,28 +16,30 @@ type Product = {
 
 const PRODUCTS: Product[] = [
   {
-    name: "FCare",
+    name: "Fcare",
     tag: "Clinic management",
     desc: "The calm way to run your clinic: online booking, a live front-desk queue, patient records, prescriptions, pharmacy stock and billing in one place.",
     pills: ["Booking", "Patient records", "Billing"],
-    logo: { src: "/products/fcare.png", alt: "FCare by Ftechworks logo", w: 1200, h: 297, className: "w-[70%] max-w-[320px]" },
+    logo: { src: "/products/fcare.png", alt: "Fcare by Ftechworks logo", w: 1200, h: 297, className: "w-[70%] max-w-[320px]" },
     href: "https://fcare.ftechworks.in/",
     host: "fcare.ftechworks.in",
   },
   {
-    name: "FClean",
+    name: "Fclean",
     tag: "Car wash software",
     desc: "An all-in-one system for car and bike wash centres: online booking, walk-in tokens, a live queue, washer job lists, bills and reports.",
     pills: ["Booking", "Live queue", "Reports"],
-    logo: { src: "/products/fclean.png", alt: "FClean logo", w: 320, h: 249, className: "h-28 w-auto" },
+    logo: { src: "/products/fclean.png", alt: "Fclean logo", w: 320, h: 249, className: "h-28 w-auto" },
+    href: "https://fclean.ftechworks.in/",
     host: "fclean.ftechworks.in",
   },
   {
-    name: "FTrack",
+    name: "Ftrack",
     tag: "Attendance management",
     desc: "Attendance that runs itself: QR, GPS and selfie check-ins, shifts, leave, overtime and monthly reports for small and multi-branch teams.",
     pills: ["QR & GPS", "Shifts & leave", "Reports"],
-    logo: { src: "/products/ftrack.svg", alt: "FTrack logo", w: 48, h: 48, className: "h-24 w-24" },
+    logo: { src: "/products/ftrack.svg", alt: "Ftrack logo", w: 48, h: 48, className: "h-24 w-24" },
+    href: "https://ftrack.ftechworks.in/",
     host: "ftrack.ftechworks.in",
   },
 ];
@@ -55,7 +57,7 @@ export default function Products() {
               Software we <span className="serif-accent">build</span> and run ourselves.
             </>
           }
-          sub="Beyond client work, we ship our own products for everyday businesses. FCare is live now, with more launching soon."
+          sub="Beyond client work, we ship our own products for everyday businesses. Fcare, Fclean and Ftrack are all live now."
         />
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
