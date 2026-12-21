@@ -30,7 +30,6 @@ const PRODUCTS: Product[] = [
     desc: "An all-in-one system for car and bike wash centres: online booking, walk-in tokens, a live queue, washer job lists, bills and reports.",
     pills: ["Booking", "Live queue", "Reports"],
     logo: { src: "/products/fclean.png", alt: "Fclean logo", w: 320, h: 249, className: "h-28 w-auto" },
-    href: "https://fclean.ftechworks.in/",
     host: "fclean.ftechworks.in",
   },
   {
@@ -39,7 +38,6 @@ const PRODUCTS: Product[] = [
     desc: "Attendance that runs itself: QR, GPS and selfie check-ins, shifts, leave, overtime and monthly reports for small and multi-branch teams.",
     pills: ["QR & GPS", "Shifts & leave", "Reports"],
     logo: { src: "/products/ftrack.svg", alt: "Ftrack logo", w: 48, h: 48, className: "h-24 w-24" },
-    href: "https://ftrack.ftechworks.in/",
     host: "ftrack.ftechworks.in",
   },
 ];
@@ -57,7 +55,7 @@ export default function Products() {
               Software we <span className="serif-accent">build</span> and run ourselves.
             </>
           }
-          sub="Beyond client work, we ship our own products for everyday businesses. Fcare, Fclean and Ftrack are all live now."
+          sub="Beyond client work, we ship our own products for everyday businesses. Fcare is live now, with Fclean and Ftrack launching soon."
         />
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
