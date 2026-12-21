@@ -24,7 +24,7 @@ const SERVICE_LINKS = [
 const mobileRow =
   "flex items-center justify-between border-b border-line/10 py-3.5 font-mono text-lg font-medium uppercase tracking-[.1em] text-ink";
 
-const SPY_IDS = ["home", "why", "services", "process", "contact"];
+const SPY_IDS = ["home", "why", "services", "products", "process", "contact"];
 
 export default function Nav() {
   const pathname = usePathname();
@@ -162,6 +162,11 @@ export default function Nav() {
               </Link>
             </li>
             <li>
+              <a href={homeHref("#products")} onClick={onHash("#products")} className={linkCls(isHome && active === "products")}>
+                Products
+              </a>
+            </li>
+            <li>
               <a href={homeHref("#process")} onClick={onHash("#process")} className={linkCls(isHome && active === "process")}>
                 Process
               </a>
@@ -268,6 +273,19 @@ export default function Nav() {
               <li>
                 <Link href="/work" onClick={() => setOpen(false)} className={mobileRow}>
                   Work
+                  <ArrowRight className="h-5 w-5 text-subtle" />
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={homeHref("#products")}
+                  onClick={(e) => {
+                    if (isHome) scrollToHash(e, "#products");
+                    setOpen(false);
+                  }}
+                  className={mobileRow}
+                >
+                  Products
                   <ArrowRight className="h-5 w-5 text-subtle" />
                 </Link>
               </li>

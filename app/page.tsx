@@ -6,6 +6,7 @@ import Why from "@/components/sections/Why";
 import Showcase from "@/components/sections/Showcase";
 import FaqSection from "@/components/sections/FaqSection";
 import WorkPreview from "@/components/sections/WorkPreview";
+import Products from "@/components/sections/Products";
 import Process from "@/components/sections/Process";
 import ContactSection from "@/components/ContactSection";
 
@@ -19,6 +20,7 @@ export default function Home() {
       <Why />
       <Showcase />
       <WorkPreview />
+      <Products />
       <Process id="process" />
       <FaqSection />
       <ContactSection />
