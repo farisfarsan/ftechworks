@@ -114,12 +114,12 @@ export default function Footer() {
       {/* oversized wordmark */}
       <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden px-4 text-center">
         <div className="bg-gradient-to-b from-ink/40 via-ink/20 to-ink/[.04] bg-clip-text py-[.06em] font-brand text-[clamp(28px,10.4vw,150px)] leading-none tracking-[-0.01em] text-transparent">
-          FTECHWORKS
+          Ftechworks
         </div>
       </div>
 
       <div className="container flex flex-wrap items-center justify-between gap-3 border-t border-line/10 pb-20 pt-6 sm:pb-6 font-mono text-[11px] text-subtle">
-        <p>© {year} <span className="font-brand tracking-[.04em]">FTECHWORKS</span></p>
+        <p>© {year} <span className="font-brand tracking-[.04em]">Ftechworks</span></p>
         <p>Founder replies within 12 hours · Available worldwide</p>
       </div>
     </footer>

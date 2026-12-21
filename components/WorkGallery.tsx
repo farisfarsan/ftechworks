@@ -131,7 +131,7 @@ const PROJECTS: Project[] = [
     cat: "landing",
     tag: "Mobile App · Landing Page",
     title: "Landing Page Design",
-    desc: "High-converting app landing page design work, built to turn visitors into customers. Clean hero sections, scannable feature layouts and a clear path to the call-to-action, all designed to load fast and look sharp on any device.",
+    desc: "Landing page designs for mobile apps, built to turn visitors into installs and sign-ups. Each starts with a bold hero and a clear value proposition, followed by scannable feature sections and a single, obvious call-to-action, designed in Figma and responsive from desktop to phone.",
     pills: ["Mobile App", "Landing Page", "UI Design", "Figma"],
     gallery: [
       { src: "/landingpage/lp2.avif", alt: "Landing page hero design", w: 384, h: 384 },
@@ -149,7 +149,7 @@ const PROJECTS: Project[] = [
     cat: "branding",
     tag: "Branding & Logo Design · F&B",
     title: "Samak Restaurant",
-    desc: "Full brand identity for a seafood restaurant, designed to work everywhere the business shows up, not just on a screen. We built the fish-integrated wordmark, a recurring scale pattern and a colour system, then carried it across real packaging and signage.",
+    desc: "Complete brand identity for a seafood restaurant, designed to work wherever the business shows up, not just on screen. We created a fish-integrated wordmark, a recurring scale pattern and a colour system, then applied it to cups, takeaway containers, staff aprons and an illuminated shopfront sign.",
     pills: ["Logo Design", "Brand Identity", "Packaging", "Signage", "Figma"],
     gallery: [
       { src: "/branding/branding.jpg", alt: "Samak Restaurant branded paper cups", w: 482, h: 700 },
