@@ -8,6 +8,7 @@ import FaqSection from "@/components/sections/FaqSection";
 import WorkPreview from "@/components/sections/WorkPreview";
 import Products from "@/components/sections/Products";
 import Process from "@/components/sections/Process";
+import Tagline from "@/components/sections/Tagline";
 import ContactSection from "@/components/ContactSection";
 
 export default function Home() {
@@ -23,6 +24,7 @@ export default function Home() {
       <Products />
       <Process id="process" />
       <FaqSection />
+      <Tagline />
       <ContactSection />
     </>
   );
