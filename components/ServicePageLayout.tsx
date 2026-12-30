@@ -80,7 +80,7 @@ export default function ServicePageLayout({
 
       <section className="container grid items-center gap-x-16 gap-y-12 pb-[clamp(64px,8vw,120px)] pt-[clamp(28px,4vw,56px)] lg:grid-cols-[1.15fr_1fr]">
         <div className="min-w-0">
-          <p className={cn("mb-5 flex items-center gap-2.5 font-label text-[17px] sm:text-[20px] font-semibold leading-tight tracking-[-0.01em]", violet ? "text-violet" : "text-brand")}>
+          <p className={cn("mb-5 flex items-center gap-2.5 text-[17px] sm:text-[20px] font-semibold leading-tight tracking-[-0.01em]", violet ? "text-violet" : "text-brand")}>
             <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-[3px] bg-current" />
             {eyebrow}
           </p>

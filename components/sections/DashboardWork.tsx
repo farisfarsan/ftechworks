@@ -8,11 +8,11 @@ const PARTS = ["Front desk", "Appointments", "Patient records", "Prescriptions",
 export default function DashboardWork() {
   return (
     <section id="work" className="container pb-[clamp(64px,8vw,120px)]">
-      <h2 className="wide text-[clamp(34px,3.7vw,54px)] font-extrabold leading-[1.06] tracking-[-0.03em]">A dashboard we&apos;ve built.</h2>
+      <h2 className="text-[clamp(34px,3.7vw,54px)] font-extrabold leading-[1.06] tracking-[-0.03em]">A dashboard we&apos;ve built.</h2>
       <div className="mt-[clamp(28px,4vw,56px)] overflow-hidden rounded-4xl bg-lime px-[clamp(20px,4.4vw,68px)] pt-[clamp(28px,4.4vw,68px)] text-ink">
         <div className="grid gap-x-16 gap-y-7 lg:grid-cols-2">
           <div>
-            <h3 className="wide text-[clamp(34px,3.35vw,48px)] font-extrabold leading-none tracking-[-0.03em]">Fcare</h3>
+            <h3 className="text-[clamp(34px,3.35vw,48px)] font-extrabold leading-none tracking-[-0.03em]">Fcare</h3>
             <p className="mt-4 max-w-[500px] text-[clamp(16px,1.25vw,18px)] font-semibold leading-snug">
               Our clinic management software. Doctors, reception and owners all work from one screen.
             </p>

@@ -133,7 +133,7 @@ export default function Nav() {
             </button>
           </div>
           <div className="container pt-6">
-            <ul className="wide text-[30px] font-extrabold leading-tight tracking-[-0.025em]">
+            <ul className="text-[30px] font-extrabold leading-tight tracking-[-0.025em]">
               {LINKS.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} onClick={onNav(l.href)} className="block py-1.5">

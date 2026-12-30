@@ -78,7 +78,7 @@ export default function BrandWork() {
               <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-3">
                 <div>
                   <p className="font-bold text-brand">{b.kind}</p>
-                  <h3 className="wide mt-1 text-[clamp(26px,2.5vw,36px)] font-extrabold leading-[1.05] tracking-[-0.025em]">{b.name}</h3>
+                  <h3 className="mt-1 text-[clamp(26px,2.5vw,36px)] font-extrabold leading-[1.05] tracking-[-0.025em]">{b.name}</h3>
                 </div>
                 <p className="max-w-[520px] text-lg leading-snug text-muted">{b.desc}</p>
               </div>

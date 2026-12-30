@@ -16,7 +16,7 @@ export default function Services() {
             See all services
           </Button>
         </div>
-        <ul className="wide text-[clamp(18px,1.7vw,24px)] font-bold leading-[1.15] tracking-[-0.02em]">
+        <ul className="text-[clamp(18px,1.7vw,24px)] font-bold leading-[1.15] tracking-[-0.02em]">
           {SERVICES.map((s) => (
             <li key={s.href} className="border-white/20 [&+li]:border-t">
               <Link href={s.href} className="group flex items-center justify-between gap-4 py-4 transition-colors hover:text-lime">

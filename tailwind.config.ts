@@ -31,7 +31,6 @@ const config: Config = {
       fontSize: { base: ["14px", "1.5"], lg: ["16px", "1.55"], xl: ["18px", "1.55"] },
       fontFamily: {
         sans: ["var(--font-sans)", "Arial", "sans-serif"],
-        label: ["var(--font-label)", "var(--font-sans)", "sans-serif"],
         display: ["var(--font-sans)", "Arial", "sans-serif"],
         // The animated demos label things with `font-mono`; it resolves to the site font.
         mono: ["var(--font-sans)", "Arial", "sans-serif"],

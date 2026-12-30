@@ -17,7 +17,7 @@ const SITES = [
 export default function WebWork() {
   return (
     <section id="work" className="container pb-[clamp(64px,8vw,120px)]">
-      <h2 className="wide text-[clamp(34px,3.7vw,54px)] font-extrabold leading-[1.06] tracking-[-0.03em]">Websites we&apos;ve built.</h2>
+      <h2 className="text-[clamp(34px,3.7vw,54px)] font-extrabold leading-[1.06] tracking-[-0.03em]">Websites we&apos;ve built.</h2>
       <ul className="mt-[clamp(28px,4vw,56px)] grid gap-x-[clamp(16px,2vw,28px)] gap-y-[clamp(36px,4.4vw,64px)] md:grid-cols-2 lg:grid-cols-3">
         {SITES.map((s) => (
           <li key={s.file} className="group relative">
@@ -31,7 +31,7 @@ export default function WebWork() {
             </div>
             <div className="mt-5 flex items-start justify-between gap-5">
               <div>
-                <h3 className="wide text-[clamp(18px,1.4vw,20px)] font-extrabold leading-tight tracking-[-0.02em]">
+                <h3 className="text-[clamp(18px,1.4vw,20px)] font-extrabold leading-tight tracking-[-0.02em]">
                   <a href={`https://${s.host}/`} target="_blank" rel="noopener" className="before:absolute before:inset-0 before:rounded-[clamp(16px,2vw,32px)]">
                     {s.name}
                     <span className="sr-only"> (opens the live site in a new tab)</span>
