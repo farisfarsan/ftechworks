@@ -1,129 +1,59 @@
-"use client";
+import { Check, X } from "lucide-react";
 
-import { motion } from "motion/react";
-import { AlertTriangle, ArrowDown, CheckCircle2, Zap } from "lucide-react";
-import { cn } from "@/lib/utils";
-import SectionHead from "./SectionHead";
-
-const STAGES = [
-  {
-    Icon: AlertTriangle,
-    tag: "Problem",
-    title: "You have a vision but no technical partner to build it right.",
-    body: "Great ideas die waiting for developers who miss deadlines or deliver code that can't scale past launch day. You need someone who actually delivers.",
-  },
-  {
-    Icon: Zap,
-    tag: "Solution",
-    title: "We validate, architect, and ship: fast, clean, production-ready.",
-    body: "Years building distributed systems at a fintech startup taught us how to move quickly without cutting corners. Every line of code is intentional.",
-  },
-  {
-    Icon: CheckCircle2,
-    tag: "Outcome",
-    title: "A working product you can demo, launch, or scale from day one.",
-    body: "Not a prototype. A real system: tested, documented, deployed, and ready for users. Backed by two weeks of post-launch support at no extra charge.",
-    featured: true,
-  },
+// Every "ours" line restates a commitment published elsewhere on the site
+// (FAQ, About, stats). Don't add promises here that aren't stated there.
+const ROWS = [
+  { topic: "Your contact", usual: "An account manager in between", ours: "The founders, from first call to launch" },
+  { topic: "Price", usual: "An estimate that keeps growing", ours: "Scope, price and timeline fixed in writing" },
+  { topic: "Progress", usual: "Silence until the deadline", ours: "Updates every day while we build" },
+  { topic: "Skills", usual: "One agency to build, another to market", ours: "Building and marketing in one team" },
+  { topic: "After launch", usual: "Support billed from day one", ours: "Two weeks of free support and full documentation" },
 ];
-
-const ease = [0.21, 0.6, 0.35, 1] as const;
 
 export default function Why() {
   return (
-    <section id="why" className="section">
-      <div className="container">
-        <SectionHead
-          no="02"
-          eyebrow="Why Ftechworks"
-          title={
-            <>
-              The <span className="serif-accent">honest</span> difference.
-            </>
-          }
-          sub="Most freelancers write code. Ftechworks engineers products. Here's the gap."
-        />
+    <section id="why" className="bg-ink text-white">
+      <div className="container section">
+        <h2 className="h-section">
+          Why <span className="inline-block rounded-[.2em] bg-lime px-[.18em] pb-[.06em] text-ink">Ftechworks?</span>
+        </h2>
+        <p className="mt-6 max-w-[560px] text-lg leading-snug text-white/80">
+          Hiring a tech or marketing team shouldn&apos;t be a gamble. Here is what changes when you work with us.
+        </p>
 
-        <div className="relative">
-          {STAGES.map((s, i) => (
-            <div key={s.tag}>
-              <motion.article
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.7, ease }}
-                className={cn(
-                  "group relative grid gap-6 overflow-hidden px-6 py-10 md:grid-cols-[170px_1.15fr_1fr] md:items-start md:gap-10 md:px-10 md:py-14",
-                  s.featured
-                    ? "border border-brand bg-brand text-onbrand"
-                    : "border-t border-line/15 transition-colors hover:bg-line/[.03]",
-                  !s.featured && i === STAGES.length - 2 && "border-b"
-                )}
-              >
-                {/* top rule draws in */}
-                {!s.featured && (
-                  <motion.span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 top-0 h-px origin-left bg-brand"
-                    initial={{ scaleX: 0 }}
-                    whileInView={{ scaleX: 1 }}
-                    viewport={{ once: true, margin: "-80px" }}
-                    transition={{ duration: 1.1, delay: 0.2, ease }}
-                  />
-                )}
-
-                {/* number + tag */}
-                <div className="flex items-center gap-5 md:flex-col md:items-start md:gap-4">
-                  <span
-                    className={cn(
-                      "font-display text-6xl font-bold leading-none tracking-[-0.03em] md:text-7xl",
-                      s.featured ? "text-onbrand" : "text-line/20 transition-colors group-hover:text-brand"
-                    )}
-                  >
-                    0{i + 1}
-                  </span>
-                  <span
-                    className={cn(
-                      "inline-flex items-center gap-2 border px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[.1em]",
-                      s.featured ? "border-onbrand/40 text-onbrand" : "border-line/20 text-brand2"
-                    )}
-                  >
-                    <s.Icon className="h-3.5 w-3.5" />
-                    {s.tag}
-                  </span>
-                </div>
-
-                <h3
-                  className={cn(
-                    "text-2xl font-bold leading-[1.1] tracking-[-0.015em] md:text-[2rem]",
-                    s.featured ? "text-onbrand" : "text-ink"
-                  )}
-                >
-                  {s.title}
-                </h3>
-
-                <p className={cn("text-[15px] leading-relaxed md:pt-1.5", s.featured ? "text-onbrand/80" : "text-muted")}>
-                  {s.body}
-                </p>
-              </motion.article>
-
-              {/* connector between rows */}
-              {i < STAGES.length - 1 && (
-                <div className="relative z-10 flex h-0 justify-center md:justify-start md:pl-[calc(2.5rem+85px-18px)]">
-                  <motion.span
-                    initial={{ opacity: 0, scale: 0.6 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.5, type: "spring" }}
-                    className="-translate-y-1/2 grid h-9 w-9 place-items-center border border-line/20 bg-bg text-brand2"
-                  >
-                    <ArrowDown className="h-4 w-4" />
-                  </motion.span>
-                </div>
-              )}
-            </div>
-          ))}
+        <div
+          aria-hidden="true"
+          className="mt-[clamp(32px,4vw,56px)] hidden grid-cols-[.7fr_1.1fr_1.5fr] gap-x-6 font-bold md:grid"
+        >
+          <span className="col-start-2 pb-4 text-white/70">The usual way</span>
+          <span className="rounded-t-3xl bg-lime px-[clamp(20px,2.4vw,36px)] pb-1 pt-5 text-ink">With Ftechworks</span>
         </div>
+        <ul className="mt-9 grid gap-3 md:mt-0 md:gap-0">
+          {ROWS.map((r) => (
+            <li
+              key={r.topic}
+              className="group flex flex-col overflow-hidden rounded-3xl bg-white/[.07] md:grid md:grid-cols-[.7fr_1.1fr_1.5fr] md:gap-x-6 md:overflow-visible md:rounded-none md:bg-transparent"
+            >
+              <h3 className="px-5 pt-5 text-xl font-bold leading-tight md:flex md:items-center md:border-t md:border-white/20 md:px-0 md:py-6">
+                {r.topic}
+              </h3>
+              <p className="flex items-start gap-3 px-5 pb-4 pt-2 leading-snug text-white/70 md:items-center md:border-t md:border-white/20 md:px-0 md:py-6">
+                <X aria-hidden="true" className="mt-0.5 h-[18px] w-[18px] shrink-0 md:mt-0" />
+                <span>
+                  <span className="sr-only">The usual way: </span>
+                  {r.usual}
+                </span>
+              </p>
+              <p className="flex items-start gap-3 bg-lime px-5 py-4 text-lg font-bold leading-snug text-ink md:items-center md:px-[clamp(20px,2.4vw,36px)] md:py-6 md:text-[clamp(16px,1.25vw,18px)] md:group-last:rounded-b-3xl">
+                <Check aria-hidden="true" strokeWidth={3} className="mt-0.5 h-[22px] w-[22px] shrink-0 md:mt-0" />
+                <span>
+                  <span className="sr-only">With Ftechworks: </span>
+                  {r.ours}
+                </span>
+              </p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

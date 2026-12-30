@@ -1,26 +1,16 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-/** FTW. mark: lime + white on dark theme, forest + green on light theme. */
-export function Logo({ className, priority }: { className?: string; priority?: boolean }) {
+/** FTW. mark: black with a green dot, or lime with a white dot for dark backgrounds. */
+export function Logo({ className, priority, lime }: { className?: string; priority?: boolean; lime?: boolean }) {
   return (
-    <>
-      <Image
-        src="/logo-mark.png"
-        alt="Ftechworks"
-        width={2216}
-        height={512}
-        priority={priority}
-        className={cn("w-auto [[data-theme=light]_&]:hidden", className)}
-      />
-      <Image
-        src="/logo-mark-light.png"
-        alt="Ftechworks"
-        width={2216}
-        height={512}
-        priority={priority}
-        className={cn("hidden w-auto [[data-theme=light]_&]:block", className)}
-      />
-    </>
+    <Image
+      src={lime ? "/logo-lime.png" : "/logo-ink.png"}
+      alt="Ftechworks"
+      width={640}
+      height={146}
+      priority={priority}
+      className={cn("w-auto", className)}
+    />
   );
 }

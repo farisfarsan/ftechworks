@@ -1,30 +1,22 @@
 import Hero from "@/components/sections/Hero";
-import TechMarquee from "@/components/sections/TechMarquee";
 import Stats from "@/components/sections/Stats";
-import Founders from "@/components/sections/Founders";
+import Services from "@/components/sections/Services";
+import Impact from "@/components/sections/Impact";
 import Why from "@/components/sections/Why";
-import Showcase from "@/components/sections/Showcase";
-import FaqSection from "@/components/sections/FaqSection";
-import WorkPreview from "@/components/sections/WorkPreview";
 import Products from "@/components/sections/Products";
-import Process from "@/components/sections/Process";
-import Tagline from "@/components/sections/Tagline";
+import FaqSection from "@/components/sections/FaqSection";
 import ContactSection from "@/components/ContactSection";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <TechMarquee />
       <Stats />
-      <Founders />
+      <Services />
+      <Impact />
       <Why />
-      <Showcase />
-      <WorkPreview />
       <Products />
-      <Process id="process" />
       <FaqSection />
-      <Tagline />
       <ContactSection />
     </>
   );

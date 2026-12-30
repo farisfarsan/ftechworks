@@ -4,82 +4,96 @@
 
 /* Design tokens as space-separated RGB so Tailwind opacity modifiers work. */
 @layer base {
-  :root,
-  [data-theme="dark"] {
-    --bg: 3 20 14;
-    --bg-glow: 12 62 42;
-    --surface: 7 33 24;
-    --surface2: 11 45 33;
-    --line: 255 255 255;        /* used with low alpha: border-line/10 */
-    --ink: 238 244 232;
-    --muted: 176 198 184;
-    --subtle: 142 170 154;
-    --brand: 198 244 50;
-    --brand2: 222 255 107;
-    --cyan: 120 224 176;
-    --onbrand: 4 28 18;
-    color-scheme: dark;
-  }
-  [data-theme="light"] {
-    --bg: 240 244 234;
-    --bg-glow: 205 226 180;
-    --surface: 250 252 246;
-    --surface2: 229 236 220;
-    --line: 4 28 18;
-    --ink: 4 28 18;
-    --muted: 44 72 58;
-    --subtle: 78 104 90;
-    --brand: 14 74 46;
-    --brand2: 62 124 8;
-    --cyan: 18 132 92;
-    --onbrand: 226 255 160;
+  :root {
+    --bg: 245 248 240;
+    --surface: 255 255 255;
+    --surface2: 228 239 220;
+    --line: 10 10 10;          /* used with low alpha: border-line/10 */
+    --ink: 10 10 10;            /* black: text and dark sections */
+    --muted: 77 77 77;
+    --subtle: 94 94 94;
+    --brand: 17 21 74;          /* navy #11154A: sections, bullets, labels; white or lime text on top */
+    --onbrand: 255 255 255;
+    --accent: 255 107 44;       /* tangerine: always with ink text on top */
+    --soft: 218 241 186;        /* pale green, from the social posts */
+    --violet: 138 43 226;       /* second band colour: creative work and AI; white or lime text on top */
+    --lilac: 234 222 255;       /* pale violet: pills and quiet sections, with ink text */
+    --lime: 198 244 50;         /* highlight: on black or navy, or under ink text */
     color-scheme: light;
   }
 
-  html { scroll-behavior: smooth; scroll-padding-top: 88px; overflow-x: clip; }
-  body {
-    @apply bg-bg font-sans text-[15px] leading-relaxed text-muted antialiased;
-    overflow-x: clip;
-    background-image:
-      radial-gradient(ellipse 70% 55% at 78% 8%, rgb(var(--bg-glow) / .75), transparent 70%),
-      radial-gradient(ellipse 60% 50% at 0% 100%, rgb(var(--bg-glow) / .45), transparent 70%);
-    background-attachment: fixed;
-    transition: background-color .3s, color .3s;
-  }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; overflow-x: clip; }
+  body { @apply bg-bg font-sans text-[15px] leading-[1.55] text-ink antialiased; overflow-x: clip; }
   ::selection { background: rgb(var(--brand)); color: rgb(var(--onbrand)); }
-  h1, h2, h3, h4 { @apply font-display text-ink; }
   a, button { -webkit-tap-highlight-color: transparent; }
-  :focus-visible { outline: 2px solid rgb(var(--brand)); outline-offset: 3px; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 }
 
 @layer components {
-  .section { @apply relative py-24 md:py-32; }
-  /* mono label: "[01] WHY US" */
-  .eyebrow { @apply inline-flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[.16em] text-brand2; }
-  .h-display { @apply font-display font-bold tracking-[-0.028em] text-ink; line-height: 1.02; text-wrap: balance; }
-  .h-section { @apply font-display text-4xl font-bold tracking-[-0.022em] text-ink md:text-5xl; line-height: 1.06; text-wrap: balance; }
-  .lede { @apply text-base leading-relaxed text-muted md:text-lg; text-wrap: pretty; }
-  /* accent word inside a headline: lime, same face (no serif/italic) */
-  .serif-accent { @apply not-italic text-brand2; }
-  .grad-text { @apply text-brand2; }
-  .glass { @apply border border-line/10 bg-surface/60 backdrop-blur-xl; }
-  .hairline { height: 1px; background: rgb(var(--line) / .1); }
-  /* corner-bracket frame (technical viewfinder look) */
-  .brackets { position: relative; }
-  .brackets::before, .brackets::after,
-  .brackets > .br-b::before, .brackets > .br-b::after {
-    content: ""; position: absolute; width: 22px; height: 22px; pointer-events: none; z-index: 5;
-    border: 0 solid rgb(var(--brand));
+  .section { @apply py-[clamp(64px,8vw,120px)]; }
+  /* Archivo at its widest: headings, big numbers and list titles. */
+  .wide { font-stretch: 112%; }
+
+  .h-display { @apply wide font-extrabold leading-none tracking-[-0.025em]; font-size: clamp(38px, 5.3vw, 76px); text-wrap: balance; }
+  .h-section { @apply wide font-extrabold leading-[1.04] tracking-[-0.02em]; font-size: clamp(32px, 3.35vw, 48px); text-wrap: balance; }
+  .h-card { @apply wide text-[18px] font-bold leading-[1.2] tracking-[-0.01em]; }
+  .lede { @apply leading-[1.5] text-muted; font-size: clamp(16px, 1.25vw, 18px); text-wrap: pretty; }
+  .pill { @apply inline-block rounded-full px-3.5 py-1 text-[12px] font-semibold; }
+
+  /* Heading on the left, content on the right; stacks when there is no room. */
+  .split { @apply flex flex-wrap gap-x-16 gap-y-10; }
+  .split > :first-child { flex: 1 1 300px; min-width: min-content; } /* never narrower than its longest word */
+  .split > :last-child { flex: 999 1 560px; min-width: 0; }
+
+  /* Headline word changer: a column of five lines moving up one line at a time. */
+  .words { animation: words 10.4s cubic-bezier(.7, 0, .2, 1) infinite; }
+
+  /* Client logos, one at a time: each slides up into the panel, waits, and leaves
+     as the next arrives. Hovering pauses it; with reduced motion it is a plain list. */
+  .logo-show { position: relative; }
+  .logo-show > li { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; animation: logo 35s cubic-bezier(.6, 0, .2, 1) infinite both; }
+  .logo-show:hover > li { animation-play-state: paused; }
+
+  /* Map markers. */
+  .ping { animation: ping 2.4s ease-out infinite; }
+
+  /* About page: the two founder circles slide together, then the overlap appears. */
+  .venn-l { animation: venn-l .9s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .venn-r { animation: venn-r .9s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .venn-mid { animation: venn-mid .4s ease-out .75s backwards; }
+
+  /* Scroll reveal in plain CSS. It only moves things, never hides them, so all
+     content is readable without JavaScript and in browsers without view(). */
+  @supports (animation-timeline: view()) {
+    .reveal { animation: slide-up linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
   }
-  .brackets::before { top: -12px; left: -12px; border-top-width: 2px; border-left-width: 2px; }
-  .brackets::after { top: -12px; right: -12px; border-top-width: 2px; border-right-width: 2px; }
-  .brackets > .br-b::before { bottom: -12px; left: -12px; border-bottom-width: 2px; border-left-width: 2px; }
-  .brackets > .br-b::after { bottom: -12px; right: -12px; border-bottom-width: 2px; border-right-width: 2px; }
 }
 
-.skip-link { position: absolute; left: 16px; top: -60px; z-index: 100; padding: 10px 18px; background: rgb(var(--brand)); color: rgb(var(--onbrand)); font-family: var(--font-sans); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; transition: top .2s; }
+@keyframes words {
+  0%, 20% { transform: translateY(0); }
+  25%, 45% { transform: translateY(-20%); }
+  50%, 70% { transform: translateY(-40%); }
+  75%, 95% { transform: translateY(-60%); }
+  100% { transform: translateY(-80%); }
+}
+@keyframes logo {
+  0% { transform: translateY(60%); opacity: 0; }
+  1.5%, 10% { transform: none; opacity: 1; }
+  11.5%, 100% { transform: translateY(-60%); opacity: 0; }
+}
+@keyframes ping { from { transform: scale(.5); opacity: 1; } 80%, to { transform: scale(1.7); opacity: 0; } }
+@keyframes venn-l { from { transform: translateX(-40px); } }
+@keyframes venn-r { from { transform: translateX(40px); } }
+@keyframes venn-mid { from { opacity: 0; } }
+@keyframes slide-up { from { transform: translateY(36px); } }
+
+.skip-link { position: absolute; left: 16px; top: -80px; z-index: 100; padding: 12px 20px; border-radius: 999px; background: rgb(var(--ink)); color: #fff; font-weight: 700; transition: top .2s; }
 .skip-link:focus { top: 16px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .reveal, .words, .ping, .venn-l, .venn-r, .venn-mid { animation: none; }
+  .logo-show { display: grid; grid-template-columns: 1fr 1fr; }
+  .logo-show > li { position: static; height: 124px; gap: 8px; animation: none; }
+  .logo-desc { display: none; }
 }

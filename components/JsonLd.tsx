@@ -2,7 +2,7 @@ import { CONTACT_EMAIL, GOOGLE_MAPS_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL, 
 
 // Root-level structured data: Organization + WebSite, linked via @id so
 // crawlers resolve them as one graph. Route-specific schema (Service,
-// FAQPage, BreadcrumbList) is emitted per-page via JsonLdScript instead.
+// BreadcrumbList) is emitted per-page via JsonLdScript instead.
 export default function JsonLd() {
   const orgId = `${SITE_URL}/#organization`;
 
@@ -17,8 +17,8 @@ export default function JsonLd() {
         alternateName: ["FTechworks", "Ftech Works", "F Tech Works", "FTW"],
         description: SITE_DESCRIPTION,
         url: SITE_URL,
-        logo: `${SITE_URL}/logo-mark-dark.png`,
-        image: `${SITE_URL}/logo-mark-dark.png`,
+        logo: `${SITE_URL}/logo-card.png`,
+        image: `${SITE_URL}/logo-card.png`,
         email: CONTACT_EMAIL,
         telephone: "+919061894005",
         address: {

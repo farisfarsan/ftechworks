@@ -1,51 +1,70 @@
-import { Logo } from "@/components/Logo";
 import Link from "next/link";
-import { Mail } from "lucide-react";
 import { FacebookIcon, InstagramIcon, LinkedInIcon, WhatsAppIcon } from "@/components/BrandIcons";
+import { Logo } from "@/components/Logo";
+import { SERVICES } from "@/lib/services";
 import { CONTACT_EMAIL, CONTACT_PHONES, SOCIAL_LINKS, waLink } from "@/lib/siteConfig";
-
-const SERVICE_LINKS = [
-  { href: "/web-design-development", label: "Web Design & Dev" },
-  { href: "/dashboards", label: "Dashboards & Software" },
-  { href: "/ai", label: "AI" },
-  { href: "/uiux-app", label: "UI/UX & App" },
-  { href: "/branding", label: "Branding" },
-  { href: "/marketing", label: "Marketing" },
-  { href: "/video-editing", label: "Video Editing" },
-];
 
 const SOCIAL_ICONS = { LinkedIn: LinkedInIcon, Instagram: InstagramIcon, Facebook: FacebookIcon };
 
-const COMPANY_LINKS = [
+type FooterLink = { href: string; label: string };
+
+const PAGES: FooterLink[] = [
+  { href: "/", label: "Home" },
   { href: "/about", label: "About" },
-  { href: "/#why", label: "Why Us" },
+  { href: "/services", label: "Services" },
   { href: "/work", label: "Work" },
-  { href: "/#process", label: "Process" },
+];
+
+/* The home page's own sections, in the order they appear there. */
+const SECTIONS: FooterLink[] = [
+  { href: "/#impact", label: "Our impact" },
+  { href: "/#why", label: "Why Ftechworks" },
+  { href: "/#products", label: "Our software" },
+  { href: "/#faq", label: "Common questions" },
   { href: "/#contact", label: "Contact" },
 ];
 
-const col = "flex flex-col items-start gap-3";
-const head = "mb-1 font-mono text-[11px] uppercase tracking-[.08em] text-subtle";
-const lnk = "text-sm text-muted transition-colors hover:text-ink";
-// contact rows: country label, number/address, then a small icon button
-const tag = "w-12 shrink-0 font-mono text-[11px] uppercase tracking-[.08em] text-subtle";
-const iconBtn =
-  "grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line/20 text-muted transition-colors hover:border-brand hover:text-brand2";
+const lnk = "py-1.5 text-white/80 transition-colors hover:text-lime";
+const round = "grid shrink-0 place-items-center rounded-full bg-white/10 transition-colors hover:bg-lime hover:text-ink";
+
+function Head({ children }: { children: string }) {
+  return (
+    <p className="mb-3 flex items-center gap-2.5 font-label text-[17px] font-semibold">
+      <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-[3px] bg-lime" />
+      {children}
+    </p>
+  );
+}
+
+function LinkList({ title, links, className }: { title: string; links: FooterLink[]; className?: string }) {
+  return (
+    <nav aria-label={title} className={className}>
+      <Head>{title}</Head>
+      <ul>
+        {links.map((l) => (
+          <li key={l.href} className="flex">
+            <Link href={l.href} className={lnk}>
+              {l.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
 
 export default function Footer() {
-  const year = new Date().getFullYear();
-
   return (
-    <footer className="relative overflow-hidden border-t border-line/10 bg-surface/40">
-      <div className="hairline absolute inset-x-0 top-0" aria-hidden="true" />
-      <div className="container grid grid-cols-2 gap-x-6 gap-y-12 py-16 md:grid-cols-[1.3fr_1fr_1fr_1.6fr]">
-        <div className={`${col} col-span-2 md:col-span-1`}>
-          <Logo className="h-[30px]" />
-          <p className="max-w-xs text-sm leading-relaxed text-muted">
-            Websites, apps, AI automation, marketing, design and video: engineered end-to-end, founder-led from first
-            call to launch.
-          </p>
-          <div className="mt-1 flex gap-2">
+    <footer className="bg-ink text-white">
+      <div className="container pt-16 md:pt-20">
+        <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-8 border-b border-white/20 pb-12">
+          <div>
+            <Logo lime className="h-[44px]" />
+            <p className="mt-6 max-w-md text-lg text-white/80">
+              Websites, apps, AI, branding, marketing and video from one founder-led team.
+            </p>
+          </div>
+          <div className="flex gap-2.5">
             {SOCIAL_LINKS.map((s) => {
               const Icon = SOCIAL_ICONS[s.label as keyof typeof SOCIAL_ICONS];
               return (
@@ -55,72 +74,44 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener"
                   aria-label={`Ftechworks on ${s.label}`}
-                  className="grid h-9 w-9 place-items-center rounded-full border border-line/20 text-muted transition-colors hover:border-brand hover:text-brand2"
+                  className={`${round} h-12 w-12`}
                 >
-                  <Icon className="h-4 w-4" />
+                  <Icon className="h-5 w-5" />
                 </a>
               );
             })}
           </div>
         </div>
-        <div className={col}>
-          <div className={head}>Services</div>
-          {SERVICE_LINKS.map((s) => (
-            <Link key={s.href} href={s.href} className={lnk}>
-              {s.label}
-            </Link>
-          ))}
-        </div>
-        <div className={col}>
-          <div className={head}>Company</div>
-          {COMPANY_LINKS.map((c) => (
-            <a key={c.href} href={c.href} className={lnk}>
-              {c.label}
-            </a>
-          ))}
-        </div>
-        <div className={`${col} col-span-2 md:col-span-1`}>
-          <div className={head}>Contact</div>
-          {CONTACT_PHONES.map((p) => (
-            <div key={p.wa} className="flex items-center gap-2">
-              <span className={tag}>{p.country}</span>
-              <a href={`tel:+${p.wa}`} className={`${lnk} whitespace-nowrap`}>
-                {p.display}
-              </a>
-              <a
-                href={waLink(p.wa)}
-                target="_blank"
-                rel="noopener"
-                aria-label={`WhatsApp ${p.display}`}
-                className={iconBtn}
-              >
-                <WhatsAppIcon className="h-3.5 w-3.5" />
-              </a>
-            </div>
-          ))}
-          <div className="flex items-center gap-2">
-            <span className={tag}>Email</span>
-            <a href={`mailto:${CONTACT_EMAIL}`} className={lnk}>
+
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 py-12 md:grid-cols-3 lg:grid-cols-[1.1fr_.8fr_1fr_1.3fr]">
+          {/* On phones the two short lists stack beside this long one. */}
+          <LinkList title="Services" links={SERVICES} className="max-md:row-span-2" />
+          <LinkList title="Pages" links={PAGES} />
+          <LinkList title="Home page" links={SECTIONS} />
+          <div className="max-lg:col-span-full">
+            <Head>Call or WhatsApp</Head>
+            <ul className="md:max-w-[340px]">
+              {CONTACT_PHONES.map((p) => (
+                <li key={p.wa} className="flex items-center gap-3 border-b border-white/15 py-1.5">
+                  <a href={`tel:+${p.wa}`} className={`${lnk} flex flex-1 gap-4 whitespace-nowrap`}>
+                    <span className="w-12 font-semibold text-white">{p.country}</span>
+                    {p.display}
+                  </a>
+                  <a href={waLink(p.wa)} target="_blank" rel="noopener" aria-label={`WhatsApp ${p.display}`} className={`${round} h-10 w-10`}>
+                    <WhatsAppIcon className="h-[18px] w-[18px]" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a href={`mailto:${CONTACT_EMAIL}`} className={`${lnk} mt-2 inline-block font-semibold`}>
               {CONTACT_EMAIL}
             </a>
-            <a href={`mailto:${CONTACT_EMAIL}`} aria-label={`Email ${CONTACT_EMAIL}`} className={iconBtn}>
-              <Mail className="h-3.5 w-3.5" />
-            </a>
           </div>
-          <p className="text-xs text-subtle">WhatsApp available on all numbers</p>
         </div>
-      </div>
 
-      {/* oversized wordmark */}
-      <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden px-4 text-center">
-        <div className="bg-gradient-to-b from-ink/40 via-ink/20 to-ink/[.04] bg-clip-text py-[.06em] font-brand text-[clamp(28px,10.4vw,150px)] leading-none tracking-[-0.01em] text-transparent">
-          Ftechworks
-        </div>
-      </div>
-
-      <div className="container flex flex-wrap items-center justify-between gap-3 border-t border-line/10 pb-20 pt-6 sm:pb-6 font-mono text-[11px] text-subtle">
-        <p>© {year} <span className="font-brand tracking-[.04em]">Ftechworks</span></p>
-        <p>Founder replies within 12 hours · Available worldwide</p>
+        <p className="border-t border-white/20 pb-24 pt-6 text-[12px] text-white/80 sm:pb-8">
+          © {new Date().getFullYear()} Ftechworks. A founder replies within 12 hours. Available worldwide.
+        </p>
       </div>
     </footer>
   );

@@ -4,6 +4,7 @@ import { SITE_URL } from "@/lib/siteConfig";
 const ROUTES = [
   "",
   "/about",
+  "/services",
   "/work",
   "/web-design-development",
   "/dashboards",

@@ -1,6 +1,5 @@
 import ServicePageLayout from "@/components/ServicePageLayout";
-import BrandDemo from "@/components/demos/BrandDemo";
-import { BASE_FAQS } from "@/lib/content";
+import BrandWork from "@/components/sections/BrandWork";
 import { pageMetadata } from "@/lib/pageMetadata";
 
 export const metadata = pageMetadata(
@@ -22,12 +21,12 @@ export default function BrandingPage() {
       ]}
       services={[
         {
-          title: "Brand Strategy & Graphic Design",
-          desc: "Strategic brand positioning, compelling visual identities, and design systems that tell your story.",
+          title: "Brand strategy and graphic design",
+          desc: "Strategic brand positioning, compelling visual identities and design systems that tell your story.",
           tags: ["Brand Strategy", "Visual Identity", "Design Systems"],
         },
         {
-          title: "Branding & Logo Design",
+          title: "Branding and logo design",
           desc: "Full brand identity design, built to hold up everywhere the business shows up: logo, colour system, packaging and signage.",
           tags: ["Logo Design", "Brand Identity", "Packaging", "Signage", "Figma"],
         },
@@ -40,7 +39,7 @@ export default function BrandingPage() {
         "Packaging design: cups, containers and labels",
         "Staff apron and uniform branding",
         "Illuminated shopfront signage design",
-        "Full handoff: every source file is yours",
+        "Full handover: every source file is yours",
       ]}
       stack={[
         "Figma",
@@ -51,23 +50,8 @@ export default function BrandingPage() {
         "Packaging",
         "Signage",
       ]}
-      stackTitle="Tools & Deliverables"
-      faqs={[
-        {
-          q: "What's included in a full brand identity?",
-          a: "Strategy and positioning first, then the logo explored across multiple concepts, a colour palette and a recurring pattern system, pulled together into a complete visual identity and design system.",
-        },
-        {
-          q: "Do you design physical items or just digital files?",
-          a: "Both. We carry the identity onto real packaging like cups and takeaway containers, staff aprons and uniforms, and illuminated shopfront signage, so the brand holds up everywhere the business shows up, not just on a screen.",
-        },
-        {
-          q: "Do we own the final files?",
-          a: "Yes. You get a full handoff and every source file is yours.",
-        },
-        ...BASE_FAQS,
-      ]}
-      demo={<BrandDemo />}
+      stackTitle="Tools and deliverables"
+      work={<BrandWork />}
       ctaTitle="Need a brand identity?"
       ctaBody="Tell us what you're building. We reply within 12 hours with honest advice and a clear plan."
     />

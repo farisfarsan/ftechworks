@@ -1,11 +1,8 @@
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ChartNoAxesCombined, Cpu, GraduationCap, ScanEye, Smartphone, type LucideIcon } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
-import { AuroraGlow, GridBackground } from "@/components/ui/backgrounds";
-import SectionHead from "@/components/sections/SectionHead";
-import CtaBand from "@/components/sections/CtaBand";
+import { Button } from "@/components/ui/button";
 import JsonLdScript from "@/components/JsonLdScript";
-import { FOUNDER_COMPANIES, FOUNDER_ROLES } from "@/lib/team";
+import { FOUNDER_COMPANIES, TEAM_ROLES } from "@/lib/team";
 import { SITE_URL } from "@/lib/siteConfig";
 import { pageMetadata } from "@/lib/pageMetadata";
 
@@ -15,28 +12,66 @@ export const metadata = pageMetadata(
   "/about"
 );
 
-const PILLARS = [
-  { title: "Enterprise-grade engineering", body: "Architecture, testing and documentation held to big-tech standards." },
-  { title: "Personal, transparent service", body: "You work directly with the founders, with daily updates." },
-  { title: "Measurable business value", body: "Every build is scoped around outcomes, not features for their own sake." },
+const SECTOR_ICONS: Record<(typeof FOUNDER_COMPANIES)[number]["sector"], LucideIcon> = {
+  "Digital platforms": Smartphone,
+  EdTech: GraduationCap,
+  "AI and computer vision": ScanEye,
+  "Embedded systems": Cpu,
+  "Financial AI": ChartNoAxesCombined,
+};
+
+const BELIEFS = [
+  {
+    title: "Business before technology.",
+    body: "We learn how your business works first. Only then do we choose the tools.",
+    tone: "bg-ink text-white [&_h3]:text-lime",
+  },
+  {
+    title: "Outcomes, not features.",
+    body: "Every build is scoped around what it should change for you, not how much we can add.",
+    tone: "bg-surface",
+  },
+  {
+    title: "Done means handed over.",
+    body: "Tested, documented, deployed and yours. Then two more weeks of support at no extra charge.",
+    tone: "bg-lime",
+  },
 ];
 
-const COMMITMENTS = [
-  {
-    title: "Business first",
-    body: "Successful digital transformation begins with understanding the business, not simply choosing the technology.",
-  },
-  {
-    title: "Thoughtfully engineered",
-    body: "Solutions that combine functionality, performance, security and an exceptional user experience.",
-  },
-  {
-    title: "Accountable in every engagement",
-    body: "From a digital presence to custom software or AI, we work with professionalism, accountability and attention to detail.",
-  },
-];
-
-const label = "font-mono text-[11px] font-semibold uppercase tracking-[.12em] text-subtle";
+/* Two founders, one project: circles of radius 186 centred at 186 and 414. */
+function Venn() {
+  return (
+    <svg
+      viewBox="0 0 600 372"
+      role="img"
+      aria-label="Two overlapping circles: architecture and strategy, and software and AI. Your project is where they meet."
+      className="h-auto w-full overflow-visible"
+      textAnchor="middle"
+    >
+      <g className="venn-l">
+        <circle cx="186" cy="186" r="186" className="fill-brand" />
+        <g className="fill-white">
+          <text x="116" y="182" className="wide text-[23.5px] font-extrabold tracking-[-0.02em]">Architecture</text>
+          <text x="116" y="211" className="wide text-[23.5px] font-extrabold tracking-[-0.02em]">and strategy</text>
+        </g>
+      </g>
+      <g className="venn-r">
+        <circle cx="414" cy="186" r="186" className="fill-accent" />
+        <g className="fill-ink">
+          <text x="484" y="182" className="wide text-[23.5px] font-extrabold tracking-[-0.02em]">Software</text>
+          <text x="484" y="211" className="wide text-[23.5px] font-extrabold tracking-[-0.02em]">and AI</text>
+        </g>
+      </g>
+      <g className="venn-mid">
+        <path d="M300 39A186 186 0 0 1 300 333A186 186 0 0 1 300 39Z" className="fill-lime" />
+        <g className="wide fill-ink text-[26px] font-extrabold tracking-[-0.02em]">
+          <text x="300" y="182">Your</text>
+          <text x="300" y="212">project</text>
+        </g>
+      </g>
+    </svg>
+  );
+}
 
 export default function AboutPage() {
   return (
@@ -51,200 +86,121 @@ export default function AboutPage() {
         }}
       />
 
-      {/* hero: intro + stats */}
-      <section className="relative isolate overflow-hidden pb-16 pt-36 md:pb-20 md:pt-44">
-        <AuroraGlow className="opacity-70" />
-        <GridBackground />
-        <div className="container">
-          <Reveal>
-            <Link href="/" className="mb-8 flex w-fit items-center gap-2 text-sm text-subtle transition hover:text-ink">
-              <ArrowLeft className="h-4 w-4" /> Back to home
-            </Link>
-            <div className="eyebrow mb-5">
-              <span className="text-brand">[01]</span> <span>About us</span>
-            </div>
-          </Reveal>
-
-          <div className="max-w-4xl">
-            <Reveal>
-              <h1 className="h-display text-[clamp(2.6rem,6vw,5rem)]">
-                Big-tech engineering. <span className="serif-accent">Small-team attention.</span>
-              </h1>
-              <p className="lede mt-7 max-w-2xl">
-                Ftechworks is a technology studio founded by two engineers with a background in large-scale,
-                enterprise software. We bring that discipline to startups and growing businesses, without the
-                enterprise overhead.
-              </p>
-              <p className="lede mt-4 max-w-2xl">
-                From websites and custom business software to mobile apps and AI solutions, everything we deliver is
-                designed to perform, scale and last. Working from India, we serve clients across the Gulf and worldwide.
-              </p>
-            </Reveal>
-
+      <section
+        id="intro"
+        className="container grid items-center gap-x-14 gap-y-12 pb-[clamp(64px,7vw,104px)] pt-[clamp(36px,5vw,72px)] lg:grid-cols-[1.05fr_1fr]"
+      >
+        <div>
+          <h1 className="wide text-[clamp(34px,9.6vw,56px)] font-extrabold leading-[1.06] tracking-[-0.025em] lg:text-[clamp(40px,4.2vw,60px)]">
+            Two brothers.{" "}
+            <span className="block">
+              <span className="inline-block rounded-[.2em] bg-lime px-[.18em] pb-[.06em]">Big-tech</span> standards.
+            </span>
+          </h1>
+          <p className="lede mt-[clamp(20px,2.2vw,30px)] max-w-[540px]">
+            Ftechworks builds websites, apps and AI systems for growing businesses, then helps them get found. You deal
+            with the two of us directly, from first call to launch.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button href="/#contact">Talk to the founders</Button>
+            <Button href="/work" variant="outline">
+              See our work
+            </Button>
           </div>
+        </div>
+        <div className="mx-auto w-full max-w-[600px]">
+          <Venn />
+          <p className="mt-6 flex items-center justify-center gap-3.5">
+            <strong className="wide text-[clamp(36px,3.4vw,48px)] font-extrabold leading-none tracking-[-0.025em]">18+</strong>
+            <span className="max-w-[150px] leading-snug">years of combined engineering</span>
+          </p>
         </div>
       </section>
 
-      {/* where the founders have engineered */}
-      <section aria-labelledby="companies-title" className="relative border-y border-line/15 bg-surface/40 py-14 md:py-16">
-        <div className="container">
-          <Reveal className="mb-8 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="eyebrow">
-                <span className="text-brand">[02]</span> <span>Proven at scale</span>
-              </p>
-              <h2 id="companies-title" className="mt-3 font-display text-2xl font-bold tracking-tight text-ink md:text-3xl">
-                Our founders have engineered at
-              </h2>
-            </div>
-            <p className="max-w-sm text-sm text-muted">
-              Enterprise platforms, AI products and embedded systems used by millions.
+      <section className="bg-ink text-white">
+        {/* Heading and five companies make six equal cells: 3 x 2, 2 x 3, or one column. */}
+        <div className="container section grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-[18px]">
+          <div className="pb-6 sm:pb-0 sm:pr-4">
+            <h2 className="h-section !text-[clamp(30px,2.8vw,40px)]">
+              Where our <span className="text-lime">standards</span> come from.
+            </h2>
+            <p className="mt-4 max-w-[340px] leading-snug text-white/80">
+              Our founders have engineered large-scale platforms, AI products and embedded systems at these companies.
             </p>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <ul className="grid grid-cols-2 gap-px border border-line/15 bg-line/15 lg:grid-cols-5">
-              {FOUNDER_COMPANIES.map((c, i) => (
+          </div>
+          <ul className="contents">
+            {FOUNDER_COMPANIES.map((c) => {
+              const Icon = SECTOR_ICONS[c.sector];
+              return (
                 <li
                   key={c.name}
-                  className="group flex min-h-[112px] flex-col justify-between bg-bg p-5 transition-colors duration-300 last:col-span-2 hover:bg-brand md:min-h-[132px] md:p-6 lg:last:col-span-1"
+                  className="group flex items-center gap-4 rounded-3xl bg-white/[.07] transition duration-300 ease-out hover:-translate-y-1.5 hover:bg-lime hover:text-ink motion-reduce:hover:translate-y-0 p-[clamp(18px,2.2vw,32px)] sm:min-h-[clamp(210px,19vw,260px)] sm:flex-col sm:items-start sm:justify-between"
                 >
-                  <span className="font-mono text-[11px] text-subtle transition-colors group-hover:text-onbrand/70">
-                    0{i + 1}
+                  <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-lime text-ink transition duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-ink group-hover:text-lime motion-reduce:group-hover:transform-none">
+                    <Icon aria-hidden="true" className="h-7 w-7" />
                   </span>
-                  <div>
-                    <p className="font-display text-xl font-bold leading-tight tracking-tight text-ink transition-colors group-hover:text-onbrand md:text-[1.35rem]">
+                  <span className="min-w-0">
+                    <strong className="wide block text-[clamp(18px,1.5vw,22px)] font-extrabold leading-[1.1] tracking-[-0.02em]">
                       {c.name}
-                    </p>
-                    <p className="mt-1 text-xs font-medium uppercase tracking-[.08em] text-brand2 transition-colors group-hover:text-onbrand/80">
-                      {c.sector}
-                    </p>
-                  </div>
+                    </strong>
+                    <span className="mt-1.5 block text-white/80 transition-colors duration-300 group-hover:text-ink/80">{c.sector}</span>
+                  </span>
                 </li>
-              ))}
-            </ul>
-          </Reveal>
+              );
+            })}
+          </ul>
         </div>
       </section>
 
-      {/* leadership */}
-      <section className="section">
-        <div className="container">
-          <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-16">
-            <SectionHead
-              className="mb-0 md:mb-0"
-              no="03"
-              eyebrow="Leadership"
-              title={
-                <>
-                  Experience meets <span className="serif-accent">innovation.</span>
-                </>
-              }
-            />
-            <Reveal>
-              <p className="lede">
-                Founded by two brothers, Ftechworks brings enterprise software engineering, system architecture and
-                artificial intelligence together to bridge the gap between complex technology and practical business
-                needs.
-              </p>
-            </Reveal>
-          </div>
-
-          <div className="mt-12 grid gap-4 md:mt-14 lg:grid-cols-2">
-            {FOUNDER_ROLES.map((f, i) => (
-              <Reveal
-                key={f.role}
-                delay={i * 0.08}
-                className="flex flex-col border border-line/15 bg-surface/60 p-7 transition-colors hover:border-brand/50 md:p-9"
-              >
-                <div className="flex items-start justify-between gap-6 border-b border-line/10 pb-6">
-                  <div>
-                    <p className={label}>Co-founder 0{i + 1}</p>
-                    <h3 className="mt-2 text-2xl font-semibold tracking-tight text-ink">{f.role}</h3>
-                  </div>
-                  <div className="shrink-0 text-right">
-                    <p className="font-display text-4xl font-bold leading-none tracking-[-0.025em] text-brand2">{f.years}</p>
-                    <p className="mt-1.5 font-mono text-[10px] font-semibold uppercase tracking-[.12em] text-subtle">
-                      Years in engineering
-                    </p>
-                  </div>
-                </div>
-                <p className="mt-6 text-[15px] leading-relaxed text-muted">{f.summary}</p>
-                <p className={`${label} mt-7`}>Areas of expertise</p>
-                <ul className="mt-3 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
-                  {f.expertise.map((e) => (
-                    <li key={e} className="flex items-start gap-2.5 text-sm text-ink">
-                      <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-brand" />
+      <section className="container section">
+        <h2 className="h-section max-w-3xl">The team behind your project.</h2>
+        <div className="mt-[clamp(28px,3.4vw,48px)] grid gap-[clamp(12px,1.3vw,18px)] lg:grid-cols-3">
+          {TEAM_ROLES.map((t, i) => (
+            <Reveal
+              key={t.role}
+              className={`grid gap-9 rounded-3xl p-[clamp(24px,2.4vw,36px)] lg:row-span-2 lg:grid-rows-subgrid ${["bg-brand text-onbrand", "bg-accent", "bg-violet text-white"][i]}`}
+            >
+              <div>
+                <h3 className="wide text-[clamp(20px,1.7vw,24px)] font-extrabold leading-[1.08] tracking-[-0.02em] lg:min-h-[2.16em]">
+                  {t.role}
+                </h3>
+                <p className="mt-4 max-w-[460px] text-lg leading-snug">{t.summary}</p>
+              </div>
+              <div>
+                <h4 className="border-t-2 border-current pt-4 text-lg font-bold leading-snug">{t.services}</h4>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {t.stack.map((e) => (
+                    <li key={e} className="rounded-full border-2 border-current px-3.5 py-1 font-semibold">
                       {e}
                     </li>
                   ))}
                 </ul>
-              </Reveal>
-            ))}
-          </div>
-
-          {/* values + principle */}
-          <div className="mt-4 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
-            <Reveal className="grid gap-px border border-line/15 bg-line/15 sm:grid-cols-3">
-              {PILLARS.map((p, i) => (
-                <div key={p.title} className="bg-bg p-6">
-                  <span className="font-mono text-xs text-brand2">0{i + 1}</span>
-                  <p className="mt-3 font-semibold leading-snug text-ink">{p.title}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{p.body}</p>
-                </div>
-              ))}
+              </div>
             </Reveal>
-            <Reveal delay={0.08} className="flex flex-col justify-center border border-brand/40 bg-brand/[.07] p-7 md:p-8">
-              <p className="font-display text-xl font-bold leading-snug tracking-tight text-ink md:text-2xl">
-                &ldquo;Build with purpose, deliver with quality, and{" "}
-                <span className="serif-accent">create solutions that last.</span>&rdquo;
-              </p>
-              <p className="mt-3 text-sm text-muted">Both founders stay involved from the first call to launch.</p>
-            </Reveal>
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* commitment */}
-      <section className="section pt-0">
-        <div className="container">
-          <SectionHead
-            no="04"
-            eyebrow="Our commitment"
-            title={
-              <>
-                Built on expertise. <span className="serif-accent">Focused on results.</span>
-              </>
-            }
-          />
-          <div className="grid gap-px border border-line/15 bg-line/15 md:grid-cols-3">
-            {COMMITMENTS.map((c, i) => (
-              <Reveal key={c.title} delay={i * 0.06} className="group bg-bg p-8 transition-colors hover:bg-surface md:p-10">
-                <span className="font-display text-5xl font-bold leading-none text-line/20 transition-colors group-hover:text-brand">
-                  0{i + 1}
-                </span>
-                <h3 className="mt-6 text-xl font-semibold tracking-tight text-ink">{c.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-muted">{c.body}</p>
-              </Reveal>
+      <section className="bg-soft">
+        <div className="container section">
+          <h2 className="h-section max-w-3xl">How we think.</h2>
+          {/* Each card sticks a little lower than the last, so they stack as you scroll. */}
+          <ul className="mt-[clamp(28px,3.4vw,48px)] grid gap-5">
+            {BELIEFS.map((b, i) => (
+              <li
+                key={b.title}
+                className={`sticky flex min-h-[210px] flex-col justify-between gap-6 rounded-3xl p-[clamp(24px,3.4vw,52px)] ${b.tone}`}
+                style={{ top: 96 + i * 20 }}
+              >
+                <h3 className="wide text-[clamp(26px,3.2vw,46px)] [text-wrap:balance] font-extrabold leading-[1.04] tracking-[-0.025em]">
+                  {b.title}
+                </h3>
+                <p className="max-w-[560px] text-[clamp(16px,1.25vw,18px)] leading-snug">{b.body}</p>
+              </li>
             ))}
-          </div>
-          <Reveal className="flex flex-col gap-6 border border-t-0 border-brand bg-brand px-8 py-8 text-onbrand md:flex-row md:items-center md:justify-between md:px-10">
-            <p className="max-w-2xl text-lg font-medium leading-relaxed">
-              Our ambition is to build lasting client relationships through dependable technology, transparent
-              collaboration and consistent delivery.
-            </p>
-            <p className="shrink-0 font-display text-xl font-bold leading-tight tracking-tight">
-              Technology with Purpose.
-              <br />
-              Solutions with Impact.
-            </p>
-          </Reveal>
+          </ul>
         </div>
       </section>
-
-      <CtaBand
-        title="Talk to the founders."
-        body="Book a free 30-minute strategy call. Fixed-price proposal within 24 hours, no sales pitch."
-      />
     </>
   );
 }

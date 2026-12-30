@@ -1,21 +1,27 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowLeft, Check } from "lucide-react";
-import { Reveal } from "@/components/ui/reveal";
-import { AuroraGlow, GridBackground } from "@/components/ui/backgrounds";
-import { SpotlightCard } from "@/components/ui/spotlight-card";
-import Process from "@/components/sections/Process";
-import SectionHead from "@/components/sections/SectionHead";
-import CtaBand from "@/components/sections/CtaBand";
-import FaqAccordion, { type Faq } from "@/components/FaqAccordion";
 import JsonLdScript from "@/components/JsonLdScript";
+import ServiceVideo from "@/components/ServiceVideo";
+import CtaBand from "@/components/sections/CtaBand";
+import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/ui/reveal";
 import { SITE_URL } from "@/lib/siteConfig";
+import { cn } from "@/lib/utils";
 
 export type ServiceBlock = {
   title: string;
   desc: string;
   tags: string[];
 };
+
+/* Creative services and AI wear violet; the rest wear navy. */
+export const VIOLET = ["/ai", "/uiux-app", "/branding", "/video-editing"];
+
+/* Column span on a six-column row so 2, 3 and 5 cards all fill their rows. */
+function span(i: number, total: number) {
+  if (total === 2) return "lg:col-span-3";
+  if (total % 3 === 2 && i >= total - 2) return "lg:col-span-3";
+  return "lg:col-span-2";
+}
 
 export default function ServicePageLayout({
   path,
@@ -26,10 +32,8 @@ export default function ServicePageLayout({
   services,
   deliverables,
   stack,
-  stackTitle = "Tech Stack",
-  faqs,
-  demo,
-  demoLabel = "Illustrative demo",
+  stackTitle = "Tools we use",
+  work,
   ctaTitle,
   ctaBody,
 }: {
@@ -42,14 +46,12 @@ export default function ServicePageLayout({
   deliverables?: string[];
   stack?: string[];
   stackTitle?: string;
-  faqs?: Faq[];
-  /** animated demo shown in the page header (client component element) */
-  demo?: ReactNode;
-  /** caption under the demo (defaults to "Illustrative demo") */
-  demoLabel?: string;
+  /** real projects, shown straight after the header */
+  work?: ReactNode;
   ctaTitle: string;
   ctaBody: string;
 }) {
+  const violet = VIOLET.includes(path);
   const url = `${SITE_URL}${path}`;
 
   return (
@@ -70,169 +72,88 @@ export default function ServicePageLayout({
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-            { "@type": "ListItem", position: 2, name: title, item: url },
+            { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/services` },
+            { "@type": "ListItem", position: 3, name: title, item: url },
           ],
         }}
       />
-      {faqs && faqs.length > 0 && (
-        <JsonLdScript
-          data={{
-            "@type": "FAQPage",
-            mainEntity: faqs.map((f) => ({
-              "@type": "Question",
-              name: f.q,
-              acceptedAnswer: { "@type": "Answer", text: f.a },
-            })),
-          }}
-        />
-      )}
 
-      {/* PAGE HEADER */}
-      <section className="relative isolate overflow-hidden pb-16 pt-36 md:pb-24 md:pt-44">
-        <AuroraGlow className="opacity-70" />
-        <GridBackground />
-        <div className="container grid items-end gap-10 lg:grid-cols-[1.15fr_.85fr] lg:gap-16">
-          <Reveal>
-            <Link href="/" className="mb-8 flex w-fit items-center gap-2 text-sm text-subtle transition hover:text-ink">
-              <ArrowLeft className="h-4 w-4" /> Back to home
-            </Link>
-            <div className="eyebrow mb-5">
-              <span className="h-px w-6 bg-brand2/60" /> {eyebrow}
-            </div>
-            <h1 className="h-display text-[clamp(2.4rem,5.6vw,4.6rem)]">{title}</h1>
-            <p className="lede mt-6 max-w-xl">{subtitle}</p>
-            {demo && intro && intro.length > 0 && (
-              <div className="mt-8 max-w-xl space-y-4 border-l border-brand/50 pl-5">
-                {intro.map((p) => (
-                  <p key={p} className="text-sm leading-relaxed text-muted">
+      <section className="container grid items-center gap-x-16 gap-y-12 pb-[clamp(64px,8vw,120px)] pt-[clamp(28px,4vw,56px)] lg:grid-cols-[1.15fr_1fr]">
+        <div className="min-w-0">
+          <p className={cn("mb-5 flex items-center gap-2.5 font-label text-[17px] sm:text-[20px] font-semibold leading-tight tracking-[-0.01em]", violet ? "text-violet" : "text-brand")}>
+            <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-[3px] bg-current" />
+            {eyebrow}
+          </p>
+          <h1 className="h-display !text-[clamp(38px,5.1vw,74px)]">{title}</h1>
+          <p className="lede mt-7 max-w-[560px]">{subtitle}</p>
+          <Button href="/#contact" className="mt-8">
+            Start your project
+          </Button>
+        </div>
+        <ServiceVideo name={path.slice(1)} />
+      </section>
+
+      {work}
+
+      <section className={violet ? "bg-violet text-white" : "bg-brand text-onbrand"}>
+        <div className="container section">
+          <div className="split">
+            <h2 className="h-section !text-[clamp(34px,3.7vw,54px)]">What we do.</h2>
+            {intro && intro.length > 0 && (
+              <div>
+                <p className="text-[clamp(18px,1.55vw,22px)] font-semibold leading-[1.28] tracking-[-0.015em]">{intro[0]}</p>
+                {intro.slice(1).map((p) => (
+                  <p key={p} className="mt-7 border-t border-white/35 pt-6 text-lg text-white/90 lg:pl-[25%]">
                     {p}
                   </p>
                 ))}
               </div>
             )}
-          </Reveal>
-          {demo ? (
-            <Reveal delay={0.1} className="relative">
-              <div className="brackets">
-                <span className="br-b" />
-                <div className="relative h-[460px] overflow-hidden border border-line/15 bg-surface shadow-card sm:h-[520px]">{demo}</div>
-              </div>
-              <p className="mt-5 text-right font-mono text-[11px] uppercase tracking-[.1em] text-subtle">{demoLabel}</p>
-            </Reveal>
-          ) : (
-            intro &&
-            intro.length > 0 && (
-              <Reveal delay={0.1} className="relative space-y-4 border border-line/10 bg-surface/60 p-8 shadow-card backdrop-blur">
-                <div aria-hidden="true" className="absolute inset-x-8 top-0 h-px bg-brand" />
-                {intro.map((p) => (
-                  <p key={p} className="text-sm leading-relaxed text-muted">
-                    {p}
-                  </p>
-                ))}
-              </Reveal>
-            )
-          )}
-        </div>
-      </section>
-
-      {/* SERVICE BLOCKS */}
-      <section className="section">
-        <div className="hairline absolute inset-x-0 top-0" aria-hidden="true" />
-        <div className="container">
-          <SectionHead
-            eyebrow="What we build"
-            title={
-              <>
-                Services in <span className="serif-accent grad-text pr-1 text-[1.1em]">detail.</span>
-              </>
-            }
-          />
-          <div className="grid gap-4 md:grid-cols-2">
+          </div>
+          <div className="mt-[clamp(40px,4.6vw,68px)] grid gap-5 lg:grid-cols-6">
             {services.map((s, i) => (
-              <Reveal key={s.title} delay={(i % 2) * 0.08}>
-                <SpotlightCard className="h-full">
-                  <div className="p-8">
-                    <div className="mb-8 font-mono text-xs tracking-[.08em] text-brand2">{String(i + 1).padStart(2, "0")}</div>
-                    <h3 className="text-xl font-semibold tracking-tight">{s.title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-muted">{s.desc}</p>
-                    <div className="mt-6 flex flex-wrap gap-2">
-                      {s.tags.map((t) => (
-                        <span key={t} className="rounded-none border border-line/10 bg-line/[.04] px-3 py-1 font-mono text-[11px] text-muted">
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </SpotlightCard>
+              <Reveal key={s.title} className={cn("flex flex-col rounded-3xl bg-surface p-[30px] text-ink", span(i, services.length))}>
+                <h3 className="text-[20px] font-bold leading-[1.15] tracking-[-0.02em]">{s.title}</h3>
+                <p className="mt-3 flex-1 text-muted">{s.desc}</p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {s.tags.map((t) => (
+                    <span key={t} className={cn("pill", violet ? "bg-lilac" : "bg-soft")}>
+                      {t}
+                    </span>
+                  ))}
+                </div>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* DELIVERABLES + STACK */}
-      {(deliverables?.length || stack?.length) && (
-        <section className="section">
-          <div className="hairline absolute inset-x-0 top-0" aria-hidden="true" />
-          <div className="container grid gap-4 lg:grid-cols-[1.2fr_1fr]">
-            {deliverables && deliverables.length > 0 && (
-              <Reveal className="rounded-3xl border border-line/10 bg-surface/70 p-8 md:p-10">
-                <div className="eyebrow mb-4">Scope</div>
-                <h2 className="h-section text-3xl md:text-4xl">
-                  What we <span className="serif-accent grad-text pr-1 text-[1.1em]">deliver.</span>
-                </h2>
-                <ul className="mt-8 space-y-3.5">
-                  {deliverables.map((d) => (
-                    <li key={d} className="flex items-start gap-3 text-[15px] text-muted">
-                      <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-none border border-brand/30 bg-brand/10 text-brand2">
-                        <Check className="h-3 w-3" />
+      {deliverables && deliverables.length > 0 && (
+        <section className={violet ? "bg-ink text-white" : "bg-soft"}>
+          <div className="container section split">
+            <div>
+              <h2 className="h-section">What you get.</h2>
+              {stack && stack.length > 0 && (
+                <div className="mt-8 max-w-[420px]">
+                  <h3 className="font-bold">{stackTitle}</h3>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {stack.map((t) => (
+                      <span key={t} className={cn("pill", violet ? "bg-white/10" : "bg-surface")}>
+                        {t}
                       </span>
-                      {d}
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            )}
-            {stack && stack.length > 0 && (
-              <Reveal delay={0.1} className="rounded-3xl border border-line/10 bg-surface/70 p-8 md:p-10">
-                <div className="eyebrow mb-4">Toolkit</div>
-                <h2 className="h-section text-3xl md:text-4xl">
-                  {stackTitle.split(" ").slice(0, -1).join(" ")}{" "}
-                  <span className="serif-accent grad-text pr-1 text-[1.1em]">{stackTitle.split(" ").slice(-1)}</span>
-                </h2>
-                <div className="mt-8 flex flex-wrap gap-2.5">
-                  {stack.map((t) => (
-                    <span key={t} className="rounded-none border border-line/10 bg-line/[.04] px-4 py-2 text-[13px] text-muted transition hover:-translate-y-0.5 hover:border-brand/40 hover:text-ink">
-                      {t}
-                    </span>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </Reveal>
-            )}
-          </div>
-        </section>
-      )}
-
-      {/* PROCESS */}
-      <Process subtitle="The same four steps on every project, built to protect your time, money and vision." />
-
-      {/* FAQ */}
-      {faqs && faqs.length > 0 && (
-        <section className="section">
-          <div className="hairline absolute inset-x-0 top-0" aria-hidden="true" />
-          <div className="container">
-            <SectionHead
-              center
-              eyebrow="FAQ"
-              title={
-                <>
-                  Frequently asked <span className="serif-accent grad-text pr-1 text-[1.1em]">questions.</span>
-                </>
-              }
-            />
-            <Reveal delay={0.05}>
-              <FaqAccordion faqs={faqs} />
-            </Reveal>
+              )}
+            </div>
+            <ul className="text-[clamp(15px,1.2vw,17px)] font-semibold leading-snug">
+              {deliverables.map((d) => (
+                <li key={d} className={cn("flex items-baseline gap-4 border-b py-[15px]", violet ? "border-white/25" : "border-ink/20")}>
+                  <span aria-hidden="true" className={cn("h-3 w-3 shrink-0 rounded-[3px]", violet ? "bg-lime" : "bg-brand")} />
+                  {d}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       )}

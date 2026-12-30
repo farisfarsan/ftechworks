@@ -1,45 +1,40 @@
-// Founders are presented by role only on the site: no names or photos
-// (both founders are currently employed elsewhere). Companies are listed
+// People are presented by role only on the site: no names, photos or profile
+// links (everyone here is also employed elsewhere). Companies are listed
 // collectively, never tied to an individual founder. The full profiles live
 // in the private company profile PDF.
-export type FounderRole = {
+export type TeamRole = {
   role: string;
-  years: string;
   summary: string;
-  expertise: string[];
+  services: string;
+  /** Tools named on the matching service pages. */
+  stack: string[];
 };
 
-export const FOUNDER_ROLES: FounderRole[] = [
+export const TEAM_ROLES: TeamRole[] = [
   {
-    role: "Technology & Engineering Strategy",
-    years: "15+",
-    summary:
-      "Full-stack engineering, system architecture and technical leadership on complex, large-scale software systems. Oversees technology strategy so every solution is built for reliability, performance and long-term scalability.",
-    expertise: [
-      "Enterprise Architecture & System Design",
-      "Full-Stack Development: Backend & Frontend",
-      "Technical Strategy & Engineering Leadership",
-      "Software Quality & Performance Optimisation",
-    ],
+    role: "Architecture and strategy",
+    summary: "Plans the system before anyone writes code, so what we build stays fast, reliable and ready to grow.",
+    services: "Web, apps and dashboards",
+    stack: ["React", "Next.js", "Python", "FastAPI", "Flutter", "React Native"],
   },
   {
-    role: "Software Engineering & AI",
-    years: "3+",
-    summary:
-      "Python backend engineering and AI: production-grade services, data processing and AI-powered automation. Leads software development and AI delivery, turning business requirements into reliable digital products.",
-    expertise: [
-      "Python Backend: Django, FastAPI & REST APIs",
-      "AI Agents & Intelligent Automation",
-      "LLMs & RAG Systems",
-      "Cloud Deployment & Docker",
-    ],
+    role: "Software and AI",
+    summary: "Leads development and AI delivery, turning what your business needs into a product people can use.",
+    services: "AI systems and automation",
+    stack: ["OpenAI", "LangChain", "RAG", "Django", "Webhooks", "Docker"],
+  },
+  {
+    role: "Design and brand",
+    summary: "Shapes how it looks and feels, from the logo and interface to the content that promotes it.",
+    services: "UI/UX, branding and video",
+    stack: ["Figma", "Prototyping", "Brand identity", "Packaging", "After Effects", "Motion graphics"],
   },
 ];
 
 export const FOUNDER_COMPANIES = [
   { name: "Jio Platforms", sector: "Digital platforms" },
   { name: "BYJU'S", sector: "EdTech" },
-  { name: "Netradyne", sector: "AI & computer vision" },
+  { name: "Netradyne", sector: "AI and computer vision" },
   { name: "PathPartner Technology", sector: "Embedded systems" },
   { name: "Alphastream", sector: "Financial AI" },
-];
+] as const;
