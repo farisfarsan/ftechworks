@@ -7,7 +7,7 @@ const WORDS = ["experiences", "products", "platforms", "brands"];
 export default function Hero() {
   return (
     <section id="home" className="container pt-[clamp(40px,4.6vw,68px)] text-center">
-      <h1 className="wide text-[clamp(28px,10vw,42px)] font-extrabold leading-none tracking-[-0.025em] sm:text-[clamp(50px,5.3vw,76px)]">
+      <h1 className="text-[clamp(28px,10vw,42px)] font-extrabold leading-none tracking-[-0.025em] sm:text-[clamp(50px,5.3vw,76px)]">
         <span className="block">We build digital </span>
         <span className="sr-only">{WORDS[0]} </span>
         <span aria-hidden="true" className="my-[.05em] block h-[1.26em] overflow-hidden">
@@ -22,7 +22,7 @@ export default function Hero() {
         <span className="block">that scale.</span>
       </h1>
 
-      <p className="lede mx-auto mt-[clamp(22px,2.2vw,32px)] max-w-[640px] [text-wrap:balance]">
+      <p className="lede mx-auto mt-[clamp(22px,2.2vw,32px)] max-w-[700px] [text-wrap:balance]">
         We design and build websites, apps and AI systems, then grow your business with branding, SEO and campaigns. One
         founder-led team throughout.
       </p>

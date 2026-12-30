@@ -137,7 +137,7 @@ function Card({ p, span, short }: { p: Project; span: Project["span"]; short?: b
       </div>
       <div className="mt-5 flex items-start justify-between gap-5">
         <div>
-          <h3 className="wide text-[clamp(18px,1.4vw,20px)] font-extrabold leading-tight tracking-[-0.02em]">
+          <h3 className="text-[clamp(18px,1.4vw,20px)] font-extrabold leading-tight tracking-[-0.02em]">
             {!p.href ? (
               p.name
             ) : p.href.startsWith("/") ? (

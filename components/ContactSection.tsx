@@ -8,7 +8,7 @@ export default function ContactSection() {
     <section id="contact" className="bg-accent">
       <div className="container section grid items-center gap-x-16 gap-y-12 lg:grid-cols-2">
         <div>
-          <h2 className="wide text-[clamp(48px,6vw,88px)] font-extrabold leading-[.94] tracking-[-0.03em]">
+          <h2 className="text-[clamp(48px,6vw,88px)] font-extrabold leading-[.94] tracking-[-0.03em]">
             Build.
             <br />
             Grow.
@@ -20,7 +20,7 @@ export default function ContactSection() {
           </p>
         </div>
         <div className="rounded-3xl bg-ink p-[clamp(24px,3.4vw,48px)] text-white">
-          <h3 className="wide text-[clamp(24px,2.1vw,30px)] font-extrabold leading-[1.1] tracking-[-0.02em] [text-wrap:balance]">
+          <h3 className="text-[clamp(24px,2.1vw,30px)] font-extrabold leading-[1.1] tracking-[-0.02em] [text-wrap:balance]">
             Message the founders directly.
           </h3>
           <p className="mt-4 flex items-center gap-2.5 text-white/80">

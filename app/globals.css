@@ -23,7 +23,7 @@
   }
 
   html { scroll-behavior: smooth; scroll-padding-top: 80px; overflow-x: clip; }
-  body { @apply bg-bg font-sans text-[15px] leading-[1.55] text-ink antialiased; overflow-x: clip; }
+  body { @apply bg-bg font-sans text-[15px] leading-[1.55] tracking-[-0.011em] text-ink antialiased; overflow-x: clip; }
   ::selection { background: rgb(var(--brand)); color: rgb(var(--onbrand)); }
   a, button { -webkit-tap-highlight-color: transparent; }
   :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
@@ -31,12 +31,10 @@
 
 @layer components {
   .section { @apply py-[clamp(64px,8vw,120px)]; }
-  /* Archivo at its widest: headings, big numbers and list titles. */
-  .wide { font-stretch: 112%; }
 
-  .h-display { @apply wide font-extrabold leading-none tracking-[-0.025em]; font-size: clamp(38px, 5.3vw, 76px); text-wrap: balance; }
-  .h-section { @apply wide font-extrabold leading-[1.04] tracking-[-0.02em]; font-size: clamp(32px, 3.35vw, 48px); text-wrap: balance; }
-  .h-card { @apply wide text-[18px] font-bold leading-[1.2] tracking-[-0.01em]; }
+  .h-display { @apply font-extrabold leading-none tracking-[-0.025em]; font-size: clamp(38px, 5.3vw, 76px); text-wrap: balance; }
+  .h-section { @apply font-extrabold leading-[1.04] tracking-[-0.02em]; font-size: clamp(32px, 3.35vw, 48px); text-wrap: balance; }
+  .h-card { @apply text-[18px] font-bold leading-[1.2] tracking-[-0.01em]; }
   .lede { @apply leading-[1.5] text-muted; font-size: clamp(16px, 1.25vw, 18px); text-wrap: pretty; }
   .pill { @apply inline-block rounded-full px-3.5 py-1 text-[12px] font-semibold; }
 

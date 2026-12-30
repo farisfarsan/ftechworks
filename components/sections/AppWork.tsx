@@ -24,10 +24,10 @@ const SCREENS = [
 export default function AppWork() {
   return (
     <section id="work" className="container pb-[clamp(64px,8vw,120px)]">
-      <h2 className="wide text-[clamp(34px,3.7vw,54px)] font-extrabold leading-[1.06] tracking-[-0.03em]">An app we&apos;ve built.</h2>
+      <h2 className="text-[clamp(34px,3.7vw,54px)] font-extrabold leading-[1.06] tracking-[-0.03em]">An app we&apos;ve built.</h2>
       <div className="mt-[clamp(28px,4vw,56px)] grid overflow-hidden rounded-4xl bg-accent text-ink lg:grid-cols-2">
         <div className="p-[clamp(28px,4.4vw,68px)] lg:self-center">
-          <h3 className="wide text-[clamp(34px,3.35vw,48px)] font-extrabold leading-none tracking-[-0.03em]">Grytt</h3>
+          <h3 className="text-[clamp(34px,3.35vw,48px)] font-extrabold leading-none tracking-[-0.03em]">Grytt</h3>
           <p className="mt-4 max-w-[460px] text-[clamp(16px,1.25vw,18px)] font-semibold leading-snug">
             A workout tracker and coaching app for people who train and the coaches who guide them.
           </p>

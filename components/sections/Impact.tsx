@@ -36,7 +36,7 @@ export default function Impact() {
         <Reveal className="min-w-0">
           <div className="flex h-full flex-col justify-between gap-6 overflow-hidden rounded-3xl bg-ink text-white">
             <div className="p-[clamp(22px,2.8vw,40px)] pb-0">
-              <h3 className="wide text-[clamp(24px,2.2vw,32px)] font-extrabold leading-[1.08] tracking-[-0.02em]">
+              <h3 className="text-[clamp(24px,2.2vw,32px)] font-extrabold leading-[1.08] tracking-[-0.02em]">
                 Four countries. <span className="block text-lime">One team.</span>
               </h3>
               <p className="mt-3 max-w-[460px] text-lg leading-snug text-white/80">
@@ -73,7 +73,7 @@ export default function Impact() {
         <Reveal className="min-w-0">
           <div className="flex h-full flex-col justify-between gap-8 rounded-3xl bg-lime p-[clamp(22px,2.8vw,40px)]">
             <div>
-              <p className="wide text-[clamp(56px,5vw,72px)] font-extrabold leading-[.95] tracking-[-0.04em]">10+</p>
+              <p className="text-[clamp(56px,5vw,72px)] font-extrabold leading-[.95] tracking-[-0.04em]">10+</p>
               <h3 className="mt-2 text-[clamp(16px,1.4vw,20px)] font-bold leading-snug">clients trust us with their business</h3>
             </div>
             <ul className="logo-show min-h-[clamp(290px,24vw,320px)] flex-1 overflow-hidden rounded-2xl bg-white">
@@ -82,7 +82,7 @@ export default function Impact() {
                   <span className="relative block h-[38%]" style={{ width: `${c.w}%` }}>
                     <Image src={`/clients/${c.file}.webp`} alt="" fill loading="eager" className="object-contain" />
                   </span>
-                  <span className="block max-w-[340px] px-4 text-center [text-wrap:balance]">
+                  <span className="block max-w-[340px] px-1.5 text-center sm:px-4 [text-wrap:balance]">
                     <strong className="block font-bold leading-snug">{c.name}</strong>
                     <span className="logo-desc mt-1 block text-[13px] leading-snug text-muted">{c.desc}</span>
                   </span>

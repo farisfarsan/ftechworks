@@ -29,7 +29,7 @@ const round = "grid shrink-0 place-items-center rounded-full bg-white/10 transit
 
 function Head({ children }: { children: string }) {
   return (
-    <p className="mb-3 flex items-center gap-2.5 font-label text-[17px] font-semibold">
+    <p className="mb-3 flex items-center gap-2.5 text-[17px] font-semibold">
       <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-[3px] bg-lime" />
       {children}
     </p>

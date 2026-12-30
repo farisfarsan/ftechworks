@@ -18,7 +18,7 @@ const variants: Record<Variant, string> = {
 
 const sizes: Record<Size, string> = {
   md: "min-h-[44px] px-5 text-base",
-  lg: "min-h-[50px] px-7 text-[14px]",
+  lg: "min-h-[50px] px-5 text-[14px] sm:px-7",
 };
 
 type Props = {

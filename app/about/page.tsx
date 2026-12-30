@@ -51,20 +51,20 @@ function Venn() {
       <g className="venn-l">
         <circle cx="186" cy="186" r="186" className="fill-brand" />
         <g className="fill-white">
-          <text x="116" y="182" className="wide text-[23.5px] font-extrabold tracking-[-0.02em]">Architecture</text>
-          <text x="116" y="211" className="wide text-[23.5px] font-extrabold tracking-[-0.02em]">and strategy</text>
+          <text x="116" y="182" className="text-[23.5px] font-extrabold tracking-[-0.02em]">Architecture</text>
+          <text x="116" y="211" className="text-[23.5px] font-extrabold tracking-[-0.02em]">and strategy</text>
         </g>
       </g>
       <g className="venn-r">
         <circle cx="414" cy="186" r="186" className="fill-accent" />
         <g className="fill-ink">
-          <text x="484" y="182" className="wide text-[23.5px] font-extrabold tracking-[-0.02em]">Software</text>
-          <text x="484" y="211" className="wide text-[23.5px] font-extrabold tracking-[-0.02em]">and AI</text>
+          <text x="484" y="182" className="text-[23.5px] font-extrabold tracking-[-0.02em]">Software</text>
+          <text x="484" y="211" className="text-[23.5px] font-extrabold tracking-[-0.02em]">and AI</text>
         </g>
       </g>
       <g className="venn-mid">
         <path d="M300 39A186 186 0 0 1 300 333A186 186 0 0 1 300 39Z" className="fill-lime" />
-        <g className="wide fill-ink text-[26px] font-extrabold tracking-[-0.02em]">
+        <g className="fill-ink text-[26px] font-extrabold tracking-[-0.02em]">
           <text x="300" y="182">Your</text>
           <text x="300" y="212">project</text>
         </g>
@@ -91,7 +91,7 @@ export default function AboutPage() {
         className="container grid items-center gap-x-14 gap-y-12 pb-[clamp(64px,7vw,104px)] pt-[clamp(36px,5vw,72px)] lg:grid-cols-[1.05fr_1fr]"
       >
         <div>
-          <h1 className="wide text-[clamp(34px,9.6vw,56px)] font-extrabold leading-[1.06] tracking-[-0.025em] lg:text-[clamp(40px,4.2vw,60px)]">
+          <h1 className="text-[clamp(34px,9.6vw,56px)] font-extrabold leading-[1.06] tracking-[-0.025em] lg:text-[clamp(40px,4.2vw,60px)]">
             Two brothers.{" "}
             <span className="block">
               <span className="inline-block rounded-[.2em] bg-lime px-[.18em] pb-[.06em]">Big-tech</span> standards.
@@ -111,7 +111,7 @@ export default function AboutPage() {
         <div className="mx-auto w-full max-w-[600px]">
           <Venn />
           <p className="mt-6 flex items-center justify-center gap-3.5">
-            <strong className="wide text-[clamp(36px,3.4vw,48px)] font-extrabold leading-none tracking-[-0.025em]">18+</strong>
+            <strong className="text-[clamp(36px,3.4vw,48px)] font-extrabold leading-none tracking-[-0.025em]">18+</strong>
             <span className="max-w-[150px] leading-snug">years of combined engineering</span>
           </p>
         </div>
@@ -140,7 +140,7 @@ export default function AboutPage() {
                     <Icon aria-hidden="true" className="h-7 w-7" />
                   </span>
                   <span className="min-w-0">
-                    <strong className="wide block text-[clamp(18px,1.5vw,22px)] font-extrabold leading-[1.1] tracking-[-0.02em]">
+                    <strong className="block text-[clamp(18px,1.5vw,22px)] font-extrabold leading-[1.1] tracking-[-0.02em]">
                       {c.name}
                     </strong>
                     <span className="mt-1.5 block text-white/80 transition-colors duration-300 group-hover:text-ink/80">{c.sector}</span>
@@ -161,7 +161,7 @@ export default function AboutPage() {
               className={`grid gap-9 rounded-3xl p-[clamp(24px,2.4vw,36px)] lg:row-span-2 lg:grid-rows-subgrid ${["bg-brand text-onbrand", "bg-accent", "bg-violet text-white"][i]}`}
             >
               <div>
-                <h3 className="wide text-[clamp(20px,1.7vw,24px)] font-extrabold leading-[1.08] tracking-[-0.02em] lg:min-h-[2.16em]">
+                <h3 className="text-[clamp(20px,1.7vw,24px)] font-extrabold leading-[1.08] tracking-[-0.02em] lg:min-h-[2.16em]">
                   {t.role}
                 </h3>
                 <p className="mt-4 max-w-[460px] text-lg leading-snug">{t.summary}</p>
@@ -192,7 +192,7 @@ export default function AboutPage() {
                 className={`sticky flex min-h-[210px] flex-col justify-between gap-6 rounded-3xl p-[clamp(24px,3.4vw,52px)] ${b.tone}`}
                 style={{ top: 96 + i * 20 }}
               >
-                <h3 className="wide text-[clamp(26px,3.2vw,46px)] [text-wrap:balance] font-extrabold leading-[1.04] tracking-[-0.025em]">
+                <h3 className="text-[clamp(26px,3.2vw,46px)] [text-wrap:balance] font-extrabold leading-[1.04] tracking-[-0.025em]">
                   {b.title}
                 </h3>
                 <p className="max-w-[560px] text-[clamp(16px,1.25vw,18px)] leading-snug">{b.body}</p>

@@ -12,8 +12,8 @@ export default function Stats() {
             key={s.label}
             className={cn("flex flex-col-reverse justify-end rounded-[clamp(18px,1.8vw,24px)] p-[clamp(16px,1.8vw,26px)]", TILES[i % TILES.length])}
           >
-            <dt className="mt-1.5 leading-[1.35]">{s.label}</dt>
-            <dd className="wide text-[clamp(34px,3.35vw,48px)] font-extrabold leading-[1.05] tracking-[-0.025em]">{s.value}</dd>
+            <dt className="mt-1.5 leading-[1.35] lg:text-[13.5px]">{s.label}</dt>
+            <dd className="text-[clamp(34px,3.35vw,48px)] font-extrabold leading-[1.05] tracking-[-0.025em]">{s.value}</dd>
           </div>
         ))}
       </dl>

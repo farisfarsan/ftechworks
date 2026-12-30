@@ -25,7 +25,7 @@ export default function SocialWork() {
   return (
     <section id="social">
       <div className="container">
-        <h2 className="wide text-[8.4vw] font-extrabold leading-[1.08] tracking-[-0.03em] md:text-[clamp(36px,3.7vw,54px)]">
+        <h2 className="text-[8.4vw] font-extrabold leading-[1.08] tracking-[-0.03em] md:text-[clamp(36px,3.7vw,54px)]">
           Social media that <br className="max-md:hidden" />
           looks like the brand.
         </h2>
@@ -44,7 +44,7 @@ export default function SocialWork() {
               className={cn("relative py-[clamp(36px,4.4vw,70px)]", b.tone)}
             >
               <div className="container flex flex-wrap items-end justify-between gap-x-10 gap-y-2">
-                <h3 className="wide text-[clamp(30px,3.35vw,48px)] font-extrabold leading-none tracking-[-0.035em]">{b.name}</h3>
+                <h3 className="text-[clamp(30px,3.35vw,48px)] font-extrabold leading-none tracking-[-0.035em]">{b.name}</h3>
                 <p className="text-lg md:pb-1.5 md:text-xl">{b.kind}</p>
               </div>
               <ul
