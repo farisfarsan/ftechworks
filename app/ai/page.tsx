@@ -1,6 +1,4 @@
 import ServicePageLayout from "@/components/ServicePageLayout";
-import ChatDemo from "@/components/demos/ChatDemo";
-import { BASE_FAQS } from "@/lib/content";
 import { pageMetadata } from "@/lib/pageMetadata";
 
 export const metadata = pageMetadata(
@@ -13,7 +11,7 @@ export default function AiPage() {
   return (
     <ServicePageLayout
       path="/ai"
-      eyebrow="AI & Intelligent Systems"
+      eyebrow="AI and intelligent systems"
       title="Intelligence, applied."
       subtitle="Chatbots, document processing and AI-powered features: practical AI shipped into real products, trained on your own data."
       intro={[
@@ -22,17 +20,17 @@ export default function AiPage() {
       ]}
       services={[
         {
-          title: "AI Chatbot Integration",
-          desc: "Smart chatbots powered by ChatGPT or Claude. Handles queries, qualifies leads, supports customers 24/7. Trained on your data.",
+          title: "AI chatbot integration",
+          desc: "Smart chatbots powered by ChatGPT or Claude. They handle queries, qualify leads and support customers 24/7, trained on your data.",
           tags: ["OpenAI", "Claude", "LangChain"],
         },
         {
-          title: "AI Document Processing",
-          desc: "Extract, summarise & classify documents automatically. Invoices, contracts, reports: structured and delivered with LLMs.",
+          title: "AI document processing",
+          desc: "Extract, summarise and classify documents automatically. Invoices, contracts and reports become clean, structured data.",
           tags: ["GPT-4o", "RAG", "OCR", "Vector DB"],
         },
         {
-          title: "AI-Powered Features",
+          title: "AI-powered features",
           desc: "Add intelligence to existing apps: smart search, content generation, auto-tagging, recommendations and more.",
           tags: ["Embeddings", "Fine-tuning", "Agents"],
         },
@@ -59,22 +57,6 @@ export default function AiPage() {
         "Fine-tuning",
         "Agents",
       ]}
-      faqs={[
-        {
-          q: "Will the AI be trained on our own data?",
-          a: "Yes. Chatbots are trained on your knowledge base, and document workflows are built around your actual invoices, contracts and reports, so answers reflect your business rather than generic internet knowledge.",
-        },
-        {
-          q: "Which AI models do you work with?",
-          a: "We build on OpenAI's models including GPT-4o, and on Claude, chosen per project depending on what the workload needs. Retrieval is handled with RAG over a vector database, with OCR where documents need to be read first.",
-        },
-        {
-          q: "Can it connect to the tools we already use?",
-          a: "Yes. Chatbots support CRM integration and multi-channel deployment, and AI features can be added into an existing app (smart search, content generation, auto-tagging and recommendations) rather than requiring a separate system.",
-        },
-        ...BASE_FAQS,
-      ]}
-      demo={<ChatDemo />}
       ctaTitle="Want AI in your product?"
       ctaBody="Tell us what you're building. We reply within 12 hours with honest advice and a clear plan."
     />

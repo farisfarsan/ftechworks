@@ -1,93 +1,48 @@
-import { ArrowUpRight, Check, Clock, Mail, MessageCircle } from "lucide-react";
-import { Reveal } from "@/components/ui/reveal";
+import { ArrowUpRight, Clock, Mail } from "lucide-react";
+import { WhatsAppIcon } from "@/components/BrandIcons";
 import { Button } from "@/components/ui/button";
-import { BorderBeam } from "@/components/ui/border-beam";
 import { CONTACT_EMAIL, WA_LINK } from "@/lib/siteConfig";
-
-// Each step restates something already published in the process section.
-const NEXT_STEPS = [
-  { n: "1", title: "We reply within 12 hours", desc: "A real answer from the people who'd build it, not an auto-responder." },
-  { n: "2", title: "A free 30-minute call", desc: "We dig into your idea, goals and constraints. Honest technical advice, no sales pitch." },
-  { n: "3", title: "A written proposal in 24 hours", desc: "Fixed scope, fixed price, fixed timeline. No vague estimates, no obligation to continue." },
-];
-
-const PERKS = ["Fixed scope & price, no hidden fees", "2-week post-launch support included", "Available to clients worldwide"];
 
 export default function ContactSection() {
   return (
-    <section id="contact" className="section overflow-x-clip">
-      <div className="hairline absolute inset-x-0 top-0" aria-hidden="true" />
-      <div aria-hidden="true" className="absolute left-0 top-1/3 -z-10 h-[420px] w-[420px] rounded-full bg-brand/15 blur-[130px]" />
-      <div className="container">
-        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
-          <Reveal>
-            <div className="eyebrow mb-5">
-              <span className="text-brand">[07]</span> Get in touch
-            </div>
-            <h2 className="h-section">
-              Let&apos;s build something <span className="serif-accent">remarkable.</span>
-            </h2>
-            <p className="lede mt-5 max-w-md">
-              Have an idea or a question? Reach out directly. No fluff, just honest advice and a clear plan.
-            </p>
-
-            <h3 className="mb-5 mt-12 text-xs font-semibold uppercase tracking-[.12em] text-subtle">What happens next</h3>
-            <ol className="space-y-5">
-              {NEXT_STEPS.map((s) => (
-                <li key={s.n} className="flex gap-4">
-                  <span className="grid h-8 w-8 shrink-0 place-items-center border border-brand/40 bg-brand/10 text-xs font-semibold text-brand2">
-                    {s.n}
-                  </span>
-                  <div>
-                    <strong className="block text-[15px] font-semibold text-ink">{s.title}</strong>
-                    <p className="mt-0.5 text-sm text-muted">{s.desc}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
-
-          {/* direct contact card */}
-          <Reveal delay={0.1}>
-            <div className="brackets">
-              <span className="br-b" />
-              <div className="relative overflow-hidden border border-line/15 bg-surface/80 p-8 shadow-card md:p-10">
-                <p className="text-xs font-semibold uppercase tracking-[.12em] text-brand2">Start the conversation</p>
-                <h3 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink">Message the founder directly.</h3>
-                <p className="mt-3 flex items-center gap-2 text-sm text-muted">
-                  <Clock className="h-4 w-4 text-brand2" /> We reply to every message within 12 hours.
-                </p>
-
-                <div className="mt-8 space-y-3">
-                  <Button href={WA_LINK} target="_blank" rel="noopener" size="lg" className="w-full">
-                    <MessageCircle className="h-5 w-5" /> Chat on WhatsApp
-                  </Button>
-                  <Button href={`mailto:${CONTACT_EMAIL}`} size="lg" variant="secondary" className="w-full">
-                    <Mail className="h-5 w-5" /> Email us
-                  </Button>
-                </div>
-
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="mt-6 flex items-center justify-between border-t border-line/10 pt-5 text-sm text-muted transition-colors hover:text-ink"
-                >
-                  {CONTACT_EMAIL}
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
-
-                <BorderBeam size={220} duration={14} />
-              </div>
-            </div>
-          </Reveal>
+    <section id="contact" className="bg-accent">
+      <div className="container section grid items-center gap-x-16 gap-y-12 lg:grid-cols-2">
+        <div>
+          <h2 className="wide text-[clamp(48px,6vw,88px)] font-extrabold leading-[.94] tracking-[-0.03em]">
+            Build.
+            <br />
+            Grow.
+            <br />
+            Scale.
+          </h2>
+          <p className="mt-7 max-w-[420px] text-xl leading-snug">
+            Tell us the idea. You get a free 30-minute call, then a written proposal within 24 hours.
+          </p>
         </div>
-
-        <Reveal className="mt-16 flex flex-wrap justify-center gap-x-8 gap-y-3 border-t border-line/10 pt-8">
-          {PERKS.map((p) => (
-            <div key={p} className="inline-flex items-center gap-2 text-sm text-muted">
-              <Check className="h-4 w-4 text-brand2" /> {p}
-            </div>
-          ))}
-        </Reveal>
+        <div className="rounded-3xl bg-ink p-[clamp(24px,3.4vw,48px)] text-white">
+          <h3 className="wide text-[clamp(24px,2.1vw,30px)] font-extrabold leading-[1.1] tracking-[-0.02em] [text-wrap:balance]">
+            Message the founders directly.
+          </h3>
+          <p className="mt-4 flex items-center gap-2.5 text-white/80">
+            <Clock aria-hidden="true" className="h-5 w-5 shrink-0 text-lime" />
+            We reply to every message within 12 hours.
+          </p>
+          <div className="mt-8 flex flex-col gap-3">
+            <Button href={WA_LINK} target="_blank" rel="noopener noreferrer" variant="lime">
+              <WhatsAppIcon className="h-5 w-5" /> Chat on WhatsApp
+            </Button>
+            <Button href={`mailto:${CONTACT_EMAIL}`} variant="outline">
+              <Mail aria-hidden="true" className="h-5 w-5" /> Email us
+            </Button>
+          </div>
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="mt-8 flex items-center justify-between border-t border-white/25 pt-5 font-semibold transition-colors hover:text-lime"
+          >
+            {CONTACT_EMAIL}
+            <ArrowUpRight aria-hidden="true" className="h-5 w-5" />
+          </a>
+        </div>
       </div>
     </section>
   );

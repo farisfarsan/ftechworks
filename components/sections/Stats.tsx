@@ -1,35 +1,22 @@
-import { ArrowUpRight } from "lucide-react";
-import { NumberTicker } from "@/components/ui/number-ticker";
-import { Reveal } from "@/components/ui/reveal";
 import { STATS } from "@/lib/stats";
+import { cn } from "@/lib/utils";
+
+const TILES = ["bg-ink text-white [&_dd]:text-lime", "bg-violet text-white", "bg-soft text-ink", "bg-accent text-ink"];
 
 export default function Stats() {
   return (
-    <section className="relative py-16 md:py-20">
-      <div className="container">
-        <Reveal className="grid gap-px overflow-hidden border border-line/15 bg-line/15 sm:grid-cols-2 lg:grid-cols-4">
-          {STATS.map((s) => (
-            <div
-              key={s.label}
-              className="group relative cursor-default overflow-hidden bg-surface px-8 py-10 text-center transition-colors duration-300 hover:bg-brand sm:text-left"
-            >
-              {/* lime bar sweeps in along the bottom */}
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-brand transition-transform duration-500 group-hover:scale-x-100"
-              />
-              <ArrowUpRight
-                aria-hidden="true"
-                className="absolute right-5 top-5 h-5 w-5 -translate-x-2 translate-y-2 text-onbrand opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100"
-              />
-              <div className="font-display text-5xl font-bold tracking-[-0.025em] text-brand2 transition-all duration-300 group-hover:-translate-y-1 group-hover:text-onbrand md:text-6xl">
-                <NumberTicker value={s.count} suffix={s.suffix} />
-              </div>
-              <div className="mt-2 text-sm font-medium text-muted transition-colors duration-300 group-hover:text-onbrand">{s.label}</div>
-            </div>
-          ))}
-        </Reveal>
-      </div>
+    <section aria-label="Facts" className="container pb-[clamp(56px,7vw,96px)] pt-[clamp(36px,4vw,56px)]">
+      <dl className="grid grid-cols-2 gap-[clamp(10px,1.2vw,16px)] lg:grid-cols-4">
+        {STATS.map((s, i) => (
+          <div
+            key={s.label}
+            className={cn("flex flex-col-reverse justify-end rounded-[clamp(18px,1.8vw,24px)] p-[clamp(16px,1.8vw,26px)]", TILES[i % TILES.length])}
+          >
+            <dt className="mt-1.5 leading-[1.35]">{s.label}</dt>
+            <dd className="wide text-[clamp(34px,3.35vw,48px)] font-extrabold leading-[1.05] tracking-[-0.025em]">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

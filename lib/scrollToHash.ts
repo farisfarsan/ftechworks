@@ -1,6 +1,6 @@
 "use client";
 
-const NAV_OFFSET = 68;
+const NAV_OFFSET = 76;
 
 function scrollToTarget(target: HTMLElement) {
   const top = target.getBoundingClientRect().top + window.scrollY - NAV_OFFSET;

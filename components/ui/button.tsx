@@ -2,21 +2,23 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type Variant = "primary" | "secondary" | "ghost";
+type Variant = "accent" | "brand" | "ink" | "lime" | "outline";
 type Size = "md" | "lg";
 
 const base =
-  "group/btn relative inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-none border font-mono font-semibold uppercase tracking-[.1em] transition-colors duration-200 disabled:pointer-events-none disabled:opacity-60";
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 font-bold transition-transform duration-200 hover:-translate-y-0.5";
 
 const variants: Record<Variant, string> = {
-  primary: "border-brand bg-brand text-onbrand hover:bg-brand2 hover:border-brand2 overflow-hidden",
-  secondary: "border-line/30 bg-transparent text-ink hover:border-brand hover:text-brand2",
-  ghost: "border-transparent text-ink/80 hover:text-brand2",
+  accent: "border-accent bg-accent text-ink",
+  brand: "border-brand bg-brand text-onbrand",
+  ink: "border-ink bg-ink text-white",
+  lime: "border-lime bg-lime text-ink",
+  outline: "border-current bg-transparent",
 };
 
 const sizes: Record<Size, string> = {
-  md: "h-10 px-5 text-xs",
-  lg: "h-12 px-7 text-[13px]",
+  md: "min-h-[44px] px-5 text-base",
+  lg: "min-h-[50px] px-7 text-[14px]",
 };
 
 type Props = {
@@ -26,29 +28,24 @@ type Props = {
   children: ReactNode;
 } & (({ href: string } & Omit<ComponentProps<"a">, "href">) | ({ href?: undefined } & ComponentProps<"button">));
 
-export function Button({ variant = "primary", size = "md", className, children, ...rest }: Props) {
+export function Button({ variant = "accent", size = "lg", className, children, ...rest }: Props) {
   const cls = cn(base, variants[variant], sizes[size], className);
-  const shine = null;
 
   if ("href" in rest && rest.href !== undefined) {
     const { href, ...a } = rest as { href: string } & ComponentProps<"a">;
-    const external = /^https?:|^mailto:/.test(href);
-    return external ? (
+    return /^(https?:|mailto:|#)/.test(href) ? (
       <a href={href} className={cls} {...a}>
-        {shine}
-        <span className="relative inline-flex items-center gap-2">{children}</span>
+        {children}
       </a>
     ) : (
       <Link href={href} className={cls} {...(a as object)}>
-        {shine}
-        <span className="relative inline-flex items-center gap-2">{children}</span>
+        {children}
       </Link>
     );
   }
   return (
     <button className={cls} {...(rest as ComponentProps<"button">)}>
-      {shine}
-      <span className="relative inline-flex items-center gap-2">{children}</span>
+      {children}
     </button>
   );
 }

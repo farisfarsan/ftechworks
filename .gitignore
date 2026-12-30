@@ -29,3 +29,6 @@ next-env.d.ts
 *.pdf
 /new_logo.jpeg
 /WhatsApp Image *.jpeg
+
+# original design sheets (some show personal account names); the site uses the crops in public/branding
+/branding/
