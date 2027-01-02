@@ -83,7 +83,7 @@ function Picture({ p }: { p: Project }) {
   const zoom = "transition-transform duration-500 group-hover:scale-[1.03]";
   if (p.look === "posters")
     return (
-      <div className="absolute inset-0 flex items-center justify-center gap-[2%] bg-violet">
+      <div className="absolute inset-0 flex items-center justify-center gap-[2%] bg-brand">
         {POSTERS.map((f, i) => (
           <div
             key={f}
@@ -108,7 +108,7 @@ function Picture({ p }: { p: Project }) {
     );
   if (p.look === "screen")
     return (
-      <div className="absolute inset-0 bg-lime pl-[clamp(20px,3.4vw,52px)] pt-[clamp(20px,3.4vw,52px)]">
+      <div className="absolute inset-0 bg-soft pl-[clamp(20px,3.4vw,52px)] pt-[clamp(20px,3.4vw,52px)]">
         <div className="relative h-full overflow-hidden rounded-tl-[clamp(14px,1.4vw,22px)] border-l-[6px] border-t-[6px] border-ink bg-white">
           <Image src={p.src!} alt={p.alt!} fill className={cn("origin-top-left object-cover object-left-top", zoom)} />
         </div>
@@ -154,7 +154,7 @@ function Card({ p, span, short }: { p: Project; span: Project["span"]; short?: b
           <p className="mt-1.5 max-w-[520px] text-muted">{p.desc}</p>
         </div>
         {p.href && (
-          <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ink text-white transition-colors group-hover:bg-lime group-hover:text-ink">
+          <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ink text-white transition-colors group-hover:bg-soft group-hover:text-ink">
             <ArrowUpRight />
           </span>
         )}
@@ -179,7 +179,7 @@ export default function WorkGallery() {
             onClick={() => setActive(f.key)}
             className={cn(
               "min-h-[44px] rounded-full px-5 font-bold transition-colors",
-              active === f.key ? "bg-ink text-white" : "bg-surface hover:bg-soft"
+              active === f.key ? "bg-brand text-onbrand" : "bg-surface hover:bg-soft"
             )}
           >
             {f.label}

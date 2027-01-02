@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type Variant = "accent" | "brand" | "ink" | "lime" | "outline";
+type Variant = "accent" | "brand" | "ink" | "soft" | "outline";
 type Size = "md" | "lg";
 
 const base =
@@ -12,7 +12,7 @@ const variants: Record<Variant, string> = {
   accent: "border-accent bg-accent text-ink",
   brand: "border-brand bg-brand text-onbrand",
   ink: "border-ink bg-ink text-white",
-  lime: "border-lime bg-lime text-ink",
+  soft: "border-soft bg-soft text-ink",
   outline: "border-current bg-transparent",
 };
 

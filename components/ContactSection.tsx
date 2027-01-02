@@ -19,16 +19,16 @@ export default function ContactSection() {
             Tell us the idea. You get a free 30-minute call, then a written proposal within 24 hours.
           </p>
         </div>
-        <div className="rounded-3xl bg-ink p-[clamp(24px,3.4vw,48px)] text-white">
+        <div className="rounded-3xl bg-brand p-[clamp(24px,3.4vw,48px)] text-onbrand">
           <h3 className="text-[clamp(24px,2.1vw,30px)] font-extrabold leading-[1.1] tracking-[-0.02em] [text-wrap:balance]">
             Message the founders directly.
           </h3>
-          <p className="mt-4 flex items-center gap-2.5 text-white/80">
-            <Clock aria-hidden="true" className="h-5 w-5 shrink-0 text-lime" />
+          <p className="mt-4 flex items-center gap-2.5 text-white">
+            <Clock aria-hidden="true" className="h-5 w-5 shrink-0 text-soft" />
             We reply to every message within 12 hours.
           </p>
           <div className="mt-8 flex flex-col gap-3">
-            <Button href={WA_LINK} target="_blank" rel="noopener noreferrer" variant="lime">
+            <Button href={WA_LINK} target="_blank" rel="noopener noreferrer" variant="soft">
               <WhatsAppIcon className="h-5 w-5" /> Chat on WhatsApp
             </Button>
             <Button href={`mailto:${CONTACT_EMAIL}`} variant="outline">
@@ -37,7 +37,7 @@ export default function ContactSection() {
           </div>
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="mt-8 flex items-center justify-between border-t border-white/25 pt-5 font-semibold transition-colors hover:text-lime"
+            className="mt-8 flex items-center justify-between border-t border-white/25 pt-5 font-semibold transition-colors hover:text-soft"
           >
             {CONTACT_EMAIL}
             <ArrowUpRight aria-hidden="true" className="h-5 w-5" />

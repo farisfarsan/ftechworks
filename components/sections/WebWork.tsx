@@ -39,7 +39,7 @@ export default function WebWork() {
                 </h3>
                 <p className="mt-1.5 max-w-[520px] text-muted">{s.desc}</p>
               </div>
-              <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ink text-white transition-colors group-hover:bg-lime group-hover:text-ink">
+              <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ink text-white transition-colors group-hover:bg-soft group-hover:text-ink">
                 <ArrowUpRight />
               </span>
             </div>

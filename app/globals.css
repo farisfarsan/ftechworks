@@ -5,20 +5,17 @@
 /* Design tokens as space-separated RGB so Tailwind opacity modifiers work. */
 @layer base {
   :root {
-    --bg: 245 248 240;
+    --bg: 244 245 239;   /* off-white #F4F5EF: the page */
     --surface: 255 255 255;
-    --surface2: 228 239 220;
+    --surface2: 233 235 226;
     --line: 10 10 10;          /* used with low alpha: border-line/10 */
-    --ink: 10 10 10;            /* black: text and dark sections */
+    --ink: 10 10 10;            /* black: text and the footer */
     --muted: 77 77 77;
     --subtle: 94 94 94;
-    --brand: 17 21 74;          /* navy #11154A: sections, bullets, labels; white or lime text on top */
+    --brand: 137 43 225;   /* violet #892BE1: main colour; white or soft text on top */
     --onbrand: 255 255 255;
-    --accent: 255 107 44;       /* tangerine: always with ink text on top */
-    --soft: 218 241 186;        /* pale green, from the social posts */
-    --violet: 138 43 226;       /* second band colour: creative work and AI; white or lime text on top */
-    --lilac: 234 222 255;       /* pale violet: pills and quiet sections, with ink text */
-    --lime: 198 244 50;         /* highlight: on black or navy, or under ink text */
+    --accent: 237 115 64;   /* orange #ED7340: always with ink text on top */
+    --soft: 222 240 192;   /* green #DEF0C0: quiet sections, and highlights on violet or black */
     color-scheme: light;
   }
 

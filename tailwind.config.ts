@@ -23,9 +23,6 @@ const config: Config = {
         onbrand: v("onbrand"),
         accent: v("accent"),
         soft: v("soft"),
-        lime: v("lime"),
-        violet: v("violet"),
-        lilac: v("lilac"),
       },
       // Same reading sizes as the original site: 15px body, 14px controls, 16-18px leads.
       fontSize: { base: ["14px", "1.5"], lg: ["16px", "1.55"], xl: ["18px", "1.55"] },

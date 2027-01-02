@@ -263,14 +263,14 @@ export default function ServiceVideo({ name }: { name: string }) {
           type="button"
           onClick={toggle}
           aria-label={playing ? "Pause animation" : "Play animation"}
-          className="absolute bottom-4 left-4 flex size-11 items-center justify-center rounded-full bg-white text-ink shadow-[0_4px_14px_rgb(0_0_0/.25)] transition-colors hover:bg-lime"
+          className="absolute bottom-4 left-4 flex size-11 items-center justify-center rounded-full bg-white text-ink shadow-[0_4px_14px_rgb(0_0_0/.25)] transition-colors hover:bg-soft"
         >
           {playing ? <Pause aria-hidden className="size-5 fill-current" /> : <Play aria-hidden className="size-5 fill-current" />}
         </button>
         <button
           type="button"
           onClick={listen}
-          className="absolute bottom-4 left-[72px] flex h-11 items-center gap-2 rounded-full bg-white px-4 text-[14px] font-bold text-ink shadow-[0_4px_14px_rgb(0_0_0/.25)] transition-colors hover:bg-lime"
+          className="absolute bottom-4 left-[72px] flex h-11 items-center gap-2 rounded-full bg-white px-4 text-[14px] font-bold text-ink shadow-[0_4px_14px_rgb(0_0_0/.25)] transition-colors hover:bg-soft"
         >
           {speaking ? <Square aria-hidden className="size-4 fill-current" /> : <Volume2 aria-hidden className="size-5" />}
           {speaking ? "Stop" : "Listen"}
@@ -279,7 +279,7 @@ export default function ServiceVideo({ name }: { name: string }) {
       <div className="p-6 sm:p-7">
         <div aria-hidden="true" className={cn("flex gap-2", !speaking && "invisible")}>
           {lines.map((l, i) => (
-            <span key={l} className={cn("h-1 flex-1 rounded-full transition-colors duration-300", i <= step ? "bg-lime" : "bg-white/25")} />
+            <span key={l} className={cn("h-1 flex-1 rounded-full transition-colors duration-300", i <= step ? "bg-soft" : "bg-white/25")} />
           ))}
         </div>
         {/* All lines share one cell, so the panel is always as tall as the longest and never jumps. */}

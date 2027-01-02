@@ -1,7 +1,7 @@
 import { STATS } from "@/lib/stats";
 import { cn } from "@/lib/utils";
 
-const TILES = ["bg-ink text-white [&_dd]:text-lime", "bg-violet text-white", "bg-soft text-ink", "bg-accent text-ink"];
+const TILES = ["bg-brand text-onbrand", "bg-soft [&_dd]:text-brand", "bg-accent", "bg-surface [&_dd]:text-brand"];
 
 export default function Stats() {
   return (

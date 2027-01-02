@@ -34,12 +34,12 @@ export default function Impact() {
 
       <div className="grid grid-cols-1 gap-[clamp(12px,1.3vw,18px)] xl:grid-cols-[2fr_1fr]">
         <Reveal className="min-w-0">
-          <div className="relative h-full overflow-hidden rounded-3xl bg-ink text-white md:min-h-[380px]">
+          <div className="relative h-full overflow-hidden rounded-3xl bg-brand text-onbrand md:min-h-[380px]">
             <div className="relative z-10 p-[clamp(22px,2.8vw,40px)] md:max-w-[390px]">
               <h3 className="text-[clamp(28px,2.9vw,42px)] font-extrabold leading-[1.05] tracking-[-0.025em]">
-                Four countries. <span className="block text-lime">One team.</span>
+                Four countries. <span className="block text-soft">One team.</span>
               </h3>
-              <p className="mt-4 max-w-[340px] md:max-w-[270px] text-lg leading-snug text-white/80">
+              <p className="mt-4 max-w-[340px] md:max-w-[270px] text-lg leading-snug text-white">
                 We work with businesses across India and the Gulf, and take on projects from anywhere.
               </p>
             </div>
@@ -56,7 +56,7 @@ export default function Impact() {
                     key={p.name}
                     d={`M${HOME.x} ${HOME.y}Q${(HOME.x + p.x) / 2} ${(HOME.y + p.y) / 2 + p.bend} ${p.x} ${p.y}`}
                     fill="none"
-                    className="stroke-lime"
+                    className="stroke-soft"
                     strokeWidth="2"
                     strokeDasharray="5 5"
                   />
@@ -64,9 +64,9 @@ export default function Impact() {
               </svg>
               {PLACES.map((p, i) => (
                 <span key={p.name} aria-hidden="true" className="absolute h-0 w-0" style={{ left: `${p.x / 6.6}%`, top: `${p.y / 4.36}%` }}>
-                  <span className="ping absolute -left-3.5 -top-3.5 h-7 w-7 rounded-full bg-lime/40" style={{ animationDelay: `${i * 0.6}s` }} />
-                  <span className="absolute -left-1.5 -top-1.5 h-3 w-3 rounded-full bg-lime ring-[3px] ring-ink" />
-                  <span className={cn("absolute whitespace-nowrap rounded-full bg-ink px-2 py-0.5 text-[clamp(11px,0.95vw,13px)] font-bold leading-tight", p.label)}>
+                  <span className="ping absolute -left-3.5 -top-3.5 h-7 w-7 rounded-full bg-soft/40" style={{ animationDelay: `${i * 0.6}s` }} />
+                  <span className="absolute -left-1.5 -top-1.5 h-3 w-3 rounded-full bg-soft ring-[3px] ring-brand" />
+                  <span className={cn("absolute whitespace-nowrap rounded-full bg-brand px-2 py-0.5 text-[clamp(11px,0.95vw,13px)] font-bold leading-tight", p.label)}>
                     {p.name}
                   </span>
                 </span>
@@ -76,7 +76,7 @@ export default function Impact() {
         </Reveal>
 
         <Reveal className="min-w-0">
-          <div className="flex h-full flex-col justify-between gap-6 rounded-3xl bg-lime p-[clamp(22px,2.8vw,40px)] md:flex-row md:items-end md:justify-start md:gap-10 xl:flex-col xl:items-start xl:justify-between">
+          <div className="flex h-full flex-col justify-between gap-6 rounded-3xl bg-accent p-[clamp(22px,2.8vw,40px)] md:flex-row md:items-end md:justify-start md:gap-10 xl:flex-col xl:items-start xl:justify-between">
             <p className="text-[clamp(96px,12.5vw,184px)] font-extrabold leading-[.8] tracking-[-0.06em]">10+</p>
             <h3 className="max-w-[260px] text-[clamp(20px,1.9vw,27px)] font-bold leading-[1.2] tracking-[-0.02em] [text-wrap:balance]">
               clients trust us with their business
