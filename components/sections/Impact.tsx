@@ -13,38 +13,43 @@ const PLACES = [
   { name: "Saudi Arabia", ...pt(24.4, 45), bend: -215, label: "left-0 top-3 -translate-x-[62%]" },
 ];
 
-// Shown one at a time. `w` is the logo's width in the panel, set so they all look a similar size.
+// `w` is the logo's width in the moving row, set by eye so all ten look the same size.
 const CLIENTS = [
-  { name: "Ruwaishad Group of Companies", file: "ruwaishad", w: 68, desc: "Heavy equipment sales, rental, construction and transport in Oman" },
-  { name: "Morison Muscat", file: "morison", w: 72, desc: "Audit, tax and business advisory firm in Oman" },
-  { name: "GulfDox", file: "gulfdox", w: 50, desc: "Records storage, scanning and data management in Oman" },
-  { name: "Raneem Business Trade", file: "raneem", w: 46, desc: "Uniform manufacturing, cleaning and pest control in Oman" },
-  { name: "Compass Modern Business", file: "compass", w: 54, desc: "Company setup, marketing and sales advisory in Oman" },
-  { name: "CFME Oman", file: "cfme", w: 50, desc: "Accounting, recruitment and business support in Oman" },
-  { name: "Bushra Al Shamal General Contracting", file: "bushra", w: 84, desc: "General contracting and construction materials in Saudi Arabia" },
-  { name: "Tawazon", file: "tawazon", w: 66, desc: "Debt recovery for banks and businesses in Oman" },
-  { name: "Flatkare", file: "flatkare", w: 50, desc: "Apartment management app for residents and property managers" },
-  { name: "Grytt", file: "grytt", w: 28, desc: "Coaching app for personal trainers and their clients" },
+  { name: "Ruwaishad Group of Companies", file: "ruwaishad", w: 178 },
+  { name: "Morison Muscat", file: "morison", w: 192 },
+  { name: "GulfDox", file: "gulfdox", w: 118 },
+  { name: "Raneem Business Trade", file: "raneem", w: 100 },
+  { name: "Compass Modern Business", file: "compass", w: 130 },
+  { name: "CFME Oman", file: "cfme", w: 112 },
+  { name: "Bushra Al Shamal General Contracting", file: "bushra", w: 216 },
+  { name: "Tawazon", file: "tawazon", w: 184 },
+  { name: "Flatkare", file: "flatkare", w: 158 },
+  { name: "Grytt", file: "grytt", w: 64 },
 ];
-const SECONDS = 3.5; // per logo; the cycle in globals.css (`logo`) assumes ten logos
 
 export default function Impact() {
   return (
     <section id="impact" className="container section">
       <h2 className="h-section mb-[clamp(28px,3.4vw,48px)]">Our impact at a glance.</h2>
-      <div className="grid grid-cols-1 gap-[clamp(12px,1.3vw,18px)] lg:grid-cols-[1.25fr_1fr]">
+
+      <div className="grid grid-cols-1 gap-[clamp(12px,1.3vw,18px)] xl:grid-cols-[2fr_1fr]">
         <Reveal className="min-w-0">
-          <div className="flex h-full flex-col justify-between gap-6 overflow-hidden rounded-3xl bg-ink text-white">
-            <div className="p-[clamp(22px,2.8vw,40px)] pb-0">
-              <h3 className="text-[clamp(24px,2.2vw,32px)] font-extrabold leading-[1.08] tracking-[-0.02em]">
+          <div className="relative h-full overflow-hidden rounded-3xl bg-ink text-white md:min-h-[380px]">
+            <div className="relative z-10 p-[clamp(22px,2.8vw,40px)] md:max-w-[390px]">
+              <h3 className="text-[clamp(28px,2.9vw,42px)] font-extrabold leading-[1.05] tracking-[-0.025em]">
                 Four countries. <span className="block text-lime">One team.</span>
               </h3>
-              <p className="mt-3 max-w-[460px] text-lg leading-snug text-white/80">
+              <p className="mt-4 max-w-[340px] md:max-w-[270px] text-lg leading-snug text-white/80">
                 We work with businesses across India and the Gulf, and take on projects from anywhere.
               </p>
             </div>
-            <div className="relative aspect-[660/436]">
-              <Image src="/region-dots.svg" alt="Map linking India with the UAE, Oman and Saudi Arabia" fill />
+            <div className="relative aspect-[660/436] md:absolute md:bottom-0 md:-right-[88px] md:h-full">
+              <Image
+                src="/region-dots.svg"
+                alt="Map linking India with the UAE, Oman and Saudi Arabia"
+                fill
+                className="md:[mask-image:linear-gradient(90deg,transparent_4%,#000_36%)]"
+              />
               <svg viewBox="0 0 660 436" aria-hidden="true" className="absolute inset-0 h-full w-full">
                 {PLACES.slice(1).map((p) => (
                   <path
@@ -71,27 +76,31 @@ export default function Impact() {
         </Reveal>
 
         <Reveal className="min-w-0">
-          <div className="flex h-full flex-col justify-between gap-8 rounded-3xl bg-lime p-[clamp(22px,2.8vw,40px)]">
-            <div>
-              <p className="text-[clamp(56px,5vw,72px)] font-extrabold leading-[.95] tracking-[-0.04em]">10+</p>
-              <h3 className="mt-2 text-[clamp(16px,1.4vw,20px)] font-bold leading-snug">clients trust us with their business</h3>
-            </div>
-            <ul className="logo-show min-h-[clamp(290px,24vw,320px)] flex-1 overflow-hidden rounded-2xl bg-white">
-              {CLIENTS.map((c, i) => (
-                <li key={c.name} style={{ animationDelay: `${i * SECONDS - 0.5}s` }}>
-                  <span className="relative block h-[38%]" style={{ width: `${c.w}%` }}>
-                    <Image src={`/clients/${c.file}.webp`} alt="" fill loading="eager" className="object-contain" />
-                  </span>
-                  <span className="block max-w-[340px] px-1.5 text-center sm:px-4 [text-wrap:balance]">
-                    <strong className="block font-bold leading-snug">{c.name}</strong>
-                    <span className="logo-desc mt-1 block text-[13px] leading-snug text-muted">{c.desc}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
+          <div className="flex h-full flex-col justify-between gap-6 rounded-3xl bg-lime p-[clamp(22px,2.8vw,40px)] md:flex-row md:items-end md:justify-start md:gap-10 xl:flex-col xl:items-start xl:justify-between">
+            <p className="text-[clamp(96px,12.5vw,184px)] font-extrabold leading-[.8] tracking-[-0.06em]">10+</p>
+            <h3 className="max-w-[260px] text-[clamp(20px,1.9vw,27px)] font-bold leading-[1.2] tracking-[-0.02em] [text-wrap:balance]">
+              clients trust us with their business
+            </h3>
           </div>
         </Reveal>
       </div>
+
+      <Reveal className="mt-[clamp(12px,1.3vw,18px)]">
+        {/* The list is drawn twice so the loop has no gap; the copy is hidden from screen readers. */}
+        <div className="logo-row overflow-hidden rounded-3xl bg-white py-[clamp(26px,3vw,42px)]">
+          <div className="logo-track flex w-max">
+            {[0, 1].map((k) => (
+              <ul key={k} aria-hidden={k === 1 || undefined} className="flex shrink-0 items-center">
+                {CLIENTS.map((c) => (
+                  <li key={c.name} className="relative mx-[clamp(22px,2.6vw,38px)] h-[68px] shrink-0" style={{ width: c.w }}>
+                    <Image src={`/clients/${c.file}.webp`} alt={k ? "" : c.name} fill loading="eager" className="object-contain" />
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+      </Reveal>
     </section>
   );
 }

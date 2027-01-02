@@ -25,7 +25,7 @@ export default function OgImage() {
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={mark} width={640} height={146} alt="" />
+        <img src={mark} width={593} height={146} alt="" />
         <div
           style={{
             fontSize: 52,
