@@ -22,9 +22,13 @@ export default function Hero() {
         <span className="block">that scale.</span>
       </h1>
 
-      <p className="lede mx-auto mt-[clamp(22px,2.2vw,32px)] max-w-[700px] [text-wrap:balance]">
-        We design and build websites, apps and AI systems, then grow your business with branding, SEO and campaigns. One
-        founder-led team throughout.
+      <p className="mt-[clamp(24px,2.4vw,36px)] text-[clamp(20px,1.9vw,27px)] font-bold leading-[1.25] tracking-[-0.02em]">
+        Welcome to Ftechworks.
+      </p>
+      <p className="lede mx-auto mt-3 max-w-[640px] [text-wrap:balance]">
+        We help ambitious businesses <strong className="font-bold text-ink">stand out, win customers and grow.</strong>{" "}
+        <br className="hidden sm:block" />
+        You work directly with the founders, from first call to launch.
       </p>
       <div className="mt-[clamp(24px,2.2vw,32px)] flex flex-wrap justify-center gap-3">
         <Button href="#contact">Start your project</Button>

@@ -46,11 +46,10 @@
   /* Headline word changer: a column of five lines moving up one line at a time. */
   .words { animation: words 10.4s cubic-bezier(.7, 0, .2, 1) infinite; }
 
-  /* Client logos, one at a time: each slides up into the panel, waits, and leaves
-     as the next arrives. Hovering pauses it; with reduced motion it is a plain list. */
-  .logo-show { position: relative; }
-  .logo-show > li { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; animation: logo 35s cubic-bezier(.6, 0, .2, 1) infinite both; }
-  .logo-show:hover > li { animation-play-state: paused; }
+  /* Client logos slide sideways in an endless row; hovering pauses them.
+     With reduced motion they stand still and wrap. */
+  .logo-track { animation: logos 40s linear infinite; }
+  .logo-row:hover .logo-track { animation-play-state: paused; }
 
   /* Map markers. */
   .ping { animation: ping 2.4s ease-out infinite; }
@@ -74,11 +73,7 @@
   75%, 95% { transform: translateY(-60%); }
   100% { transform: translateY(-80%); }
 }
-@keyframes logo {
-  0% { transform: translateY(60%); opacity: 0; }
-  1.5%, 10% { transform: none; opacity: 1; }
-  11.5%, 100% { transform: translateY(-60%); opacity: 0; }
-}
+@keyframes logos { to { transform: translateX(-50%); } }
 @keyframes ping { from { transform: scale(.5); opacity: 1; } 80%, to { transform: scale(1.7); opacity: 0; } }
 @keyframes venn-l { from { transform: translateX(-40px); } }
 @keyframes venn-r { from { transform: translateX(40px); } }
@@ -91,7 +86,7 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .reveal, .words, .ping, .venn-l, .venn-r, .venn-mid { animation: none; }
-  .logo-show { display: grid; grid-template-columns: 1fr 1fr; }
-  .logo-show > li { position: static; height: 124px; gap: 8px; animation: none; }
-  .logo-desc { display: none; }
+  .logo-track { width: auto; animation: none; }
+  .logo-track > ul { flex-shrink: 1; flex-wrap: wrap; justify-content: center; row-gap: 28px; }
+  .logo-track > ul + ul { display: none; }
 }
