@@ -24,7 +24,7 @@ const BELIEFS = [
   {
     title: "Business before technology.",
     body: "We learn how your business works first. Only then do we choose the tools.",
-    tone: "bg-ink text-white [&_h3]:text-lime",
+    tone: "bg-brand text-onbrand [&_h3]:text-soft",
   },
   {
     title: "Outcomes, not features.",
@@ -34,7 +34,7 @@ const BELIEFS = [
   {
     title: "Done means handed over.",
     body: "Tested, documented, deployed and yours. Then two more weeks of support at no extra charge.",
-    tone: "bg-lime",
+    tone: "bg-accent",
   },
 ];
 
@@ -63,7 +63,7 @@ function Venn() {
         </g>
       </g>
       <g className="venn-mid">
-        <path d="M300 39A186 186 0 0 1 300 333A186 186 0 0 1 300 39Z" className="fill-lime" />
+        <path d="M300 39A186 186 0 0 1 300 333A186 186 0 0 1 300 39Z" className="fill-soft" />
         <g className="fill-ink text-[26px] font-extrabold tracking-[-0.02em]">
           <text x="300" y="182">Your</text>
           <text x="300" y="212">project</text>
@@ -94,7 +94,7 @@ export default function AboutPage() {
           <h1 className="text-[clamp(34px,9.6vw,56px)] font-extrabold leading-[1.06] tracking-[-0.025em] lg:text-[clamp(40px,4.2vw,60px)]">
             Two brothers.{" "}
             <span className="block">
-              <span className="inline-block rounded-[.2em] bg-lime px-[.18em] pb-[.06em]">Big-tech</span> standards.
+              <span className="inline-block rounded-[.2em] bg-brand text-onbrand px-[.18em] pb-[.06em]">Big-tech</span> standards.
             </span>
           </h1>
           <p className="lede mt-[clamp(20px,2.2vw,30px)] max-w-[540px]">
@@ -117,14 +117,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-ink text-white">
+      <section className="bg-brand text-onbrand">
         {/* Heading and five companies make six equal cells: 3 x 2, 2 x 3, or one column. */}
         <div className="container section grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-[18px]">
           <div className="pb-6 sm:pb-0 sm:pr-4">
             <h2 className="h-section !text-[clamp(30px,2.8vw,40px)]">
-              Where our <span className="text-lime">standards</span> come from.
+              Where our <span className="text-soft">standards</span> come from.
             </h2>
-            <p className="mt-4 max-w-[340px] leading-snug text-white/80">
+            <p className="mt-4 max-w-[340px] leading-snug text-white">
               Our founders have engineered large-scale platforms, AI products and embedded systems at these companies.
             </p>
           </div>
@@ -134,16 +134,16 @@ export default function AboutPage() {
               return (
                 <li
                   key={c.name}
-                  className="group flex items-center gap-4 rounded-3xl bg-white/[.07] transition duration-300 ease-out hover:-translate-y-1.5 hover:bg-lime hover:text-ink motion-reduce:hover:translate-y-0 p-[clamp(18px,2.2vw,32px)] sm:min-h-[clamp(210px,19vw,260px)] sm:flex-col sm:items-start sm:justify-between"
+                  className="group flex items-center gap-4 rounded-3xl bg-white/10 transition duration-300 ease-out hover:-translate-y-1.5 hover:bg-soft hover:text-ink motion-reduce:hover:translate-y-0 p-[clamp(18px,2.2vw,32px)] sm:min-h-[clamp(210px,19vw,260px)] sm:flex-col sm:items-start sm:justify-between"
                 >
-                  <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-lime text-ink transition duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-ink group-hover:text-lime motion-reduce:group-hover:transform-none">
+                  <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-soft text-ink transition duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-brand group-hover:text-onbrand motion-reduce:group-hover:transform-none">
                     <Icon aria-hidden="true" className="h-7 w-7" />
                   </span>
                   <span className="min-w-0">
                     <strong className="block text-[clamp(18px,1.5vw,22px)] font-extrabold leading-[1.1] tracking-[-0.02em]">
                       {c.name}
                     </strong>
-                    <span className="mt-1.5 block text-white/80 transition-colors duration-300 group-hover:text-ink/80">{c.sector}</span>
+                    <span className="mt-1.5 block text-white transition-colors duration-300 group-hover:text-ink/80">{c.sector}</span>
                   </span>
                 </li>
               );
@@ -158,7 +158,7 @@ export default function AboutPage() {
           {TEAM_ROLES.map((t, i) => (
             <Reveal
               key={t.role}
-              className={`grid gap-9 rounded-3xl p-[clamp(24px,2.4vw,36px)] lg:row-span-2 lg:grid-rows-subgrid ${["bg-brand text-onbrand", "bg-accent", "bg-violet text-white"][i]}`}
+              className={`grid gap-9 rounded-3xl p-[clamp(24px,2.4vw,36px)] lg:row-span-2 lg:grid-rows-subgrid ${["bg-brand text-onbrand", "bg-accent", "bg-soft"][i]}`}
             >
               <div>
                 <h3 className="text-[clamp(20px,1.7vw,24px)] font-extrabold leading-[1.08] tracking-[-0.02em] lg:min-h-[2.16em]">

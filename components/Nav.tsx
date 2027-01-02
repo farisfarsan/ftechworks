@@ -99,7 +99,7 @@ export default function Nav() {
           </ul>
 
           <div className="flex items-center gap-2.5">
-            <Button href="/#contact" onClick={onNav("/#contact")} variant="ink" size="md" className="max-[359px]:hidden">
+            <Button href="/#contact" onClick={onNav("/#contact")} variant="brand" size="md" className="max-[359px]:hidden">
               Start a project
             </Button>
             <button
@@ -127,7 +127,7 @@ export default function Nav() {
           className="fixed inset-0 z-[70] overflow-y-auto bg-brand pb-12 text-onbrand lg:hidden"
         >
           <div className="container flex h-[76px] items-center justify-between">
-            <Logo lime className="h-[26px]" />
+            <Logo light className="h-[26px]" />
             <button type="button" className={iconBtn} onClick={() => setOpen(false)} aria-label="Close menu">
               <X className="h-5 w-5" />
             </button>

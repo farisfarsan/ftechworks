@@ -54,7 +54,7 @@ export default function Products() {
               <div className="flex flex-1 flex-col px-3 pb-4 pt-5 md:px-4">
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="h-card">{p.name}</h3>
-                  <span className={`pill ${p.href ? "bg-lime" : "bg-bg"}`}>{p.href ? "Live now" : "Coming soon"}</span>
+                  <span className={`pill ${p.href ? "bg-soft" : "bg-bg"}`}>{p.href ? "Live now" : "Coming soon"}</span>
                 </div>
                 <p className="text-[13px] text-muted">{p.tag}</p>
                 <p className="mt-3 flex-1 text-muted">{p.desc}</p>

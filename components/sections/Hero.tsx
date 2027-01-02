@@ -14,7 +14,7 @@ export default function Hero() {
           <span className="words block">
             {[...WORDS, WORDS[0]].map((w, i) => (
               <span key={i} className="block h-[1.26em] py-[.04em]">
-                <span className="inline-block h-full rounded-[.2em] bg-lime px-[.2em] leading-[1.1]">{w}</span>
+                <span className="inline-block h-full rounded-[.2em] bg-brand px-[.2em] text-onbrand leading-[1.1]">{w}</span>
               </span>
             ))}
           </span>

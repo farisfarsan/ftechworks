@@ -24,13 +24,13 @@ const SECTIONS: FooterLink[] = [
   { href: "/#contact", label: "Contact" },
 ];
 
-const lnk = "py-1.5 text-white/80 transition-colors hover:text-lime";
-const round = "grid shrink-0 place-items-center rounded-full bg-white/10 transition-colors hover:bg-lime hover:text-ink";
+const lnk = "py-1.5 text-white/80 transition-colors hover:text-soft";
+const round = "grid shrink-0 place-items-center rounded-full bg-white/10 transition-colors hover:bg-soft hover:text-ink";
 
 function Head({ children }: { children: string }) {
   return (
     <p className="mb-3 flex items-center gap-2.5 text-[17px] font-semibold">
-      <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-[3px] bg-lime" />
+      <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-[3px] bg-soft" />
       {children}
     </p>
   );
@@ -59,7 +59,7 @@ export default function Footer() {
       <div className="container pt-16 md:pt-20">
         <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-8 border-b border-white/20 pb-12">
           <div>
-            <Logo lime className="h-[44px]" />
+            <Logo light className="h-[44px]" />
             <p className="mt-6 max-w-md text-lg text-white/80">
               Websites, apps, AI, branding, marketing and video from one founder-led team.
             </p>

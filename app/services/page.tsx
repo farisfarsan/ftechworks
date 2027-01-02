@@ -1,6 +1,5 @@
 import Image from "next/image";
 import JsonLdScript from "@/components/JsonLdScript";
-import { VIOLET } from "@/components/ServicePageLayout";
 import CtaBand from "@/components/sections/CtaBand";
 import { Button } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/pageMetadata";
@@ -83,13 +82,13 @@ export default function ServicesPage() {
               <p className="lede mt-5 max-w-[520px]">{s.desc}</p>
               <ul className="mt-6 max-w-[560px] font-semibold">
                 {s.points.map((p) => (
-                  <li key={p} className={cn("flex items-baseline gap-3.5 border-b-2 py-3", VIOLET.includes(s.href) ? "border-lilac" : "border-soft")}>
-                    <span aria-hidden="true" className={cn("h-2.5 w-2.5 shrink-0 rounded-[3px]", VIOLET.includes(s.href) ? "bg-violet" : "bg-brand")} />
+                  <li key={p} className="flex items-baseline gap-3.5 border-b-2 border-soft py-3">
+                    <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-[3px] bg-brand" />
                     {p}
                   </li>
                 ))}
               </ul>
-              <Button href={s.href} variant="ink" className="mt-8">
+              <Button href={s.href} variant="brand" className="mt-8">
                 See details<span className="sr-only"> of {s.label}</span>
               </Button>
             </div>

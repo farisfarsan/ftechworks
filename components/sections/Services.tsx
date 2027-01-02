@@ -8,23 +8,23 @@ export default function Services() {
     <section id="services" className="bg-brand text-onbrand">
       <div className="container section split">
         <div>
-          <h2 className="h-section">One team, <span className="text-lime">start to finish.</span></h2>
-          <p className="mt-6 max-w-[360px] text-white/80">
+          <h2 className="h-section">One team, <span className="text-soft">start to finish.</span></h2>
+          <p className="mt-6 max-w-[360px] text-white">
             Pick one service or bring us the whole problem. Scope and price are fixed before we start.
           </p>
-          <Button href="/services" variant="lime" size="md" className="mt-7">
+          <Button href="/services" variant="soft" size="md" className="mt-7">
             See all services
           </Button>
         </div>
         <ul className="text-[clamp(18px,1.7vw,24px)] font-bold leading-[1.15] tracking-[-0.02em]">
           {SERVICES.map((s) => (
             <li key={s.href} className="border-white/20 [&+li]:border-t">
-              <Link href={s.href} className="group flex items-center justify-between gap-4 py-4 transition-colors hover:text-lime">
+              <Link href={s.href} className="group flex items-center justify-between gap-4 py-4 transition-colors hover:text-soft">
                 {s.label}
                 <ArrowUpRight
                   aria-hidden="true"
                   strokeWidth={3}
-                  className="h-[.8em] w-[.8em] shrink-0 text-lime transition-transform duration-200 group-hover:-translate-y-1 group-hover:translate-x-1"
+                  className="h-[.8em] w-[.8em] shrink-0 text-soft transition-transform duration-200 group-hover:-translate-y-1 group-hover:translate-x-1"
                 />
               </Link>
             </li>
